@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 週次レポート</title>
+<style>
+  :root{
+    --bg:#f7f6f3; --card:#ffffff; --ink:#2b2b2b; --sub:#6b6b6b; --line:#e4e1da;
+    --accent:#7a2e3a; --accent-soft:#f3e7e9; --blue:#2f5d8a; --blue-soft:#e6eef6; --gray:#c9c5bc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.85;font-size:15px;font-weight:400}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:28px 16px}
+  header h1{max-width:920px;margin:0 auto;font-size:22px;font-weight:600;letter-spacing:.02em}
+  main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 22px;margin-bottom:20px}
+  h2{font-size:18px;font-weight:600;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+  h3{font-size:15px;font-weight:600;margin:20px 0 8px;color:var(--accent)}
+  p{margin:0 0 10px}
+  ul{margin:0 0 10px;padding-left:1.3em}
+  li{margin:3px 0}
+  .note{color:var(--sub);font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 12px}
+  .kpi{background:var(--bg);border-radius:8px;padding:12px 14px}
+  .kpi.hl{background:var(--accent-soft)}
+  .kpi .l{font-size:12px;color:var(--sub)}
+  .kpi .v{font-size:24px;font-weight:600}
+  .kpi .s{font-size:12px;color:var(--sub)}
+  .tbl-wrap{overflow-x:auto;margin:8px 0 12px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg);font-weight:600;font-size:13px;color:var(--sub)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bars{margin:10px 0 6px}
+  .bar{display:grid;grid-template-columns:minmax(120px,260px) 1fr 56px;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+  .bar .t{background:var(--bg);border-radius:4px;height:16px;overflow:hidden}
+  .bar .f{height:100%;background:var(--blue)}
+  .bar .num{text-align:right;font-variant-numeric:tabular-nums}
+  .box{background:var(--bg);border-radius:8px;padding:14px 16px;margin:10px 0}
+  @media (max-width:600px){ .bar{grid-template-columns:1fr 50px} .bar .t{grid-column:1 / -1;grid-row:2} }
+</style>
+</head>
+<body>
+<header><h1>YouTube 週次レポート</h1></header>
+<main>
+
+<section>
+  <h2>このレポートについて</h2>
+  <p>11月23日〜11月29日の1週間の投稿と数値をまとめました。前回（11月24日）のご報告との比較を中心にお伝えします。</p>
+  <p class="note">数値はYouTube Studio（2026年12月1日時点）、LPの訪問数はUTAGEの計測リンクの数値です。</p>
+</section>
+
+<section>
+  <h2>1. 今週のまとめ</h2>
+  <div class="kpis">
+    <div class="kpi hl"><div class="l">今週の視聴回数</div><div class="v">9,069回</div><div class="s">先週 1,074回 → 約8.4倍</div></div>
+    <div class="kpi hl"><div class="l">今週公開したショート</div><div class="v">9本</div><div class="s">合計 約8,700回</div></div>
+    <div class="kpi"><div class="l">チャンネル登録者</div><div class="v">36人</div><div class="s">今週 +4人</div></div>
+    <div class="kpi"><div class="l">今週の総再生時間</div><div class="v">31.7時間</div><div class="s">先週 22.2時間</div></div>
+  </div>
+  <p>ショートを9本連続で公開したことで、1週間の視聴回数は先週の約8.4倍になりました。9本のうち7本が1本あたり1,200回以上見られています。</p>
+  <p>直近28日の視聴回数は1.3万回となり、前回お伝えした第1段階の目安「月間視聴1万回」に届きました。</p>
+</section>
+
+<section>
+  <h2>2. 先週との比較</h2>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>指標</th><th class="n">前回（11/24時点）</th><th class="n">今回（12/1時点）</th></tr>
+    <tr><td>7日間の視聴回数</td><td class="n">1,074回</td><td class="n">9,069回</td></tr>
+    <tr><td>7日間の総再生時間</td><td class="n">22.2時間</td><td class="n">31.7時間</td></tr>
+    <tr><td>28日間の視聴回数</td><td class="n">6,352回</td><td class="n">1.3万回</td></tr>
+    <tr><td>28日間の視聴者数</td><td class="n">1,435人</td><td class="n">3,331人</td></tr>
+    <tr><td>チャンネル登録者</td><td class="n">32人</td><td class="n">36人</td></tr>
+    <tr><td>YouTube経由のLP訪問（累計）</td><td class="n">9人</td><td class="n">10人</td></tr>
+  </table>
+  </div>
+  <p>28日間で動画を見た方は3,331人と、前回の2倍以上になりました。見つけてもらう入口は、関連動画42%、YouTube検索26%、ブラウジング19%です。検索と関連動画の両方から届いています。</p>
+</section>
+
+<section>
+  <h2>3. ショート9本の結果</h2>
+  <div class="bars">
+    <div class="bar"><span>11/26 朝、顎が痛いのはストレスのせい？</span><div class="t"><div class="f" style="width:100%"></div></div><span class="num">1,350</span></div>
+    <div class="bar"><span>11/24 出っ歯の矯正前に知っておきたいこと</span><div class="t"><div class="f" style="width:100%"></div></div><span class="num">1,350</span></div>
+    <div class="bar"><span>11/26 寝ている間に、歯が倒れていく？</span><div class="t"><div class="f" style="width:97%"></div></div><span class="num">1,309</span></div>
+    <div class="bar"><span>11/27 頭痛・肩こり、実は顎から？</span><div class="t"><div class="f" style="width:92%"></div></div><span class="num">1,241</span></div>
+    <div class="bar"><span>11/27 治ったあとに「実は辛かった」と言う人が多い理由</span><div class="t"><div class="f" style="width:92%"></div></div><span class="num">1,238</span></div>
+    <div class="bar"><span>11/25 虫歯・歯周病・歯並び、あなたはどこが弱い？</span><div class="t"><div class="f" style="width:90%"></div></div><span class="num">1,218</span></div>
+    <div class="bar"><span>11/25 顎が痛い・口が開きにくい人は、矯正の前に</span><div class="t"><div class="f" style="width:34%"></div></div><span class="num">463</span></div>
+    <div class="bar"><span>11/23 矯正したあと、顎がずれることがある？</span><div class="t"><div class="f" style="width:20%"></div></div><span class="num">274</span></div>
+    <div class="bar"><span>11/23 インビザラインはどこでやっても同じ？</span><div class="t"><div class="f" style="width:16%"></div></div><span class="num">217</span></div>
+  </div>
+  <p class="note">視聴回数（12/1時点）</p>
+
+  <h3>読み取れること</h3>
+  <ul>
+    <li>「食いしばり」「顎の痛み」「頭痛・肩こり」など、日常で感じるお悩みから入るショートが安定して1,200回以上見られています。</li>
+    <li>11/27公開の「治ったあとに『実は辛かった』と言う人が多い理由」は、平均で動画の45%まで見られています。先生のお話が最後まで見られる内容になっています。</li>
+    <li>連続で公開したことで、新しいショートがYouTubeにおすすめされやすい状態が続きました。投稿の頻度が視聴回数に直結しています。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. 長尺動画の伸び</h2>
+  <p>ショートから本編への流れができ、先週公開した長尺3本も視聴回数が伸びています。</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>動画</th><th class="n">前回（11/24）</th><th class="n">今回（12/1）</th></tr>
+    <tr><td>11/23 医者は"顎"を診ない？院長が顎にこだわり続ける理由</td><td class="n">159回</td><td class="n">300回</td></tr>
+    <tr><td>11/21 食いしばりの原因</td><td class="n">56回</td><td class="n">115回</td></tr>
+    <tr><td>11/20 インビザラインはどこでやっても同じ？</td><td class="n">7回</td><td class="n">36回</td></tr>
+  </table>
+  </div>
+  <p>3本とも1週間で約2倍以上になりました。11/23公開分にはコメントも1件いただいています。</p>
+</section>
+
+<section>
+  <h2>5. LPと予約へのつながり</h2>
+  <p>YouTubeの概要欄に入れている計測リンクから、これまでに10人がLPを訪れています。概要欄には医院ホームページの初診予約ページへのリンクもあり、そちらから予約に進んだ方は計測リンクとは別に集計されます。</p>
+  <div class="box">
+    <p>課題：視聴回数は大きく伸びた一方、LPへ進む方の数はまだ少ない状態です。</p>
+    <p>改善策：ショートの最後と固定コメントで「詳しくは概要欄から」とLPをご案内し、長尺の終了画面でも同じ案内を入れます。視聴が増えた今の段階で入口を整えることで、LP訪問の数につなげていきます。</p>
+  </div>
+</section>
+
+<section>
+  <h2>6. 来週の予定</h2>
+  <ul>
+    <li>12月6日の週に撮影を行い、長尺とショートの素材を収録します。</li>
+    <li>今週よく見られた「食いしばり・顎の痛み・頭痛や肩こり」のテーマを、撮影の質問項目に入れます。</li>
+    <li>撮影までの間も、手元の素材からショートの投稿を続けます。</li>
+    <li>ショートと長尺に、LPへの案内（固定コメント・終了画面）を順次入れていきます。</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
