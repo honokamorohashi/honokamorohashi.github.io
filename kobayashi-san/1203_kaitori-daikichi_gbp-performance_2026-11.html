@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBPパフォーマンスチェック — 買取大吉 金沢増泉店（11月）</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+.container { max-width: 920px; margin: 0 auto; padding: 32px 20px 60px; }
+h1 { font-size: 1.6rem; margin-bottom: 8px; color: #16213e; }
+.subtitle { font-size: 0.9rem; color: #666; margin-bottom: 32px; }
+h2 { font-size: 1.25rem; color: #0f3460; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #0f3460; }
+h3 { font-size: 1.05rem; color: #16213e; margin: 24px 0 12px; }
+h4 { font-size: 0.95rem; color: #0f3460; margin: 18px 0 8px; }
+p { margin-bottom: 12px; font-size: 0.95rem; }
+.card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat-item { background: #f0f4ff; border-radius: 8px; padding: 16px; text-align: center; }
+.stat-item.warn { background: #fff3e0; border: 2px solid #ff9800; }
+.stat-item.danger { background: #fce4ec; border: 2px solid #e53935; }
+.stat-item.ok { background: #e8f5e9; border: 2px solid #4caf50; }
+.stat-item .label { font-size: 0.75rem; color: #666; }
+.stat-item .value { font-size: 1.3rem; font-weight: bold; color: #0f3460; }
+.stat-item .sub { font-size: 0.72rem; color: #888; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88rem; }
+th { background: #0f3460; color: #fff; padding: 10px 12px; text-align: left; font-weight: 500; }
+td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+tr:nth-child(even) { background: #f8f9fa; }
+td.num, th.num { text-align: right; }
+tr.highlight td { background: #fff3e0; font-weight: bold; }
+tr.danger-row td { background: #fce4ec; font-weight: bold; }
+.badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+.badge-pmax { background: #1e88e5; color: #fff; }
+.badge-smart { background: #ff9800; color: #fff; }
+.badge-ok { background: #4caf50; color: #fff; }
+.badge-warn { background: #ff9800; color: #fff; }
+.badge-danger { background: #e53935; color: #fff; }
+.badge-gray { background: #9e9e9e; color: #fff; }
+.warn-box { background: #fce4ec; border-left: 4px solid #e53935; padding: 16px; margin: 16px 0; border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+.warn-box strong { color: #c62828; }
+.caution-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 16px; margin: 16px 0; border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+.caution-box strong { color: #e65100; }
+.info-box { background: #e3f2fd; border-left: 4px solid #1e88e5; padding: 16px; margin: 16px 0; border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+.info-box strong { color: #0d47a1; }
+.concept-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 16px; margin: 16px 0; border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+.concept-box strong { color: #2e7d32; }
+.toc { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.toc h3 { margin: 0 0 12px; font-size: 0.95rem; color: #0f3460; }
+.toc ol { padding-left: 20px; font-size: 0.88rem; }
+.toc li { margin-bottom: 4px; }
+.toc a { color: #1e88e5; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.overflow-x { overflow-x: auto; }
+.verdict { background: #16213e; color: #fff; border-radius: 12px; padding: 24px; margin: 20px 0; }
+.verdict h3 { color: #ffd54f; margin-bottom: 12px; font-size: 1.1rem; }
+.verdict ul { padding-left: 20px; font-size: 0.9rem; line-height: 1.9; }
+.verdict li { margin-bottom: 6px; }
+.section-num { display: inline-block; background: #0f3460; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-size: 0.8rem; font-weight: bold; margin-right: 8px; vertical-align: middle; }
+ul.plain, ol.plain { padding-left: 20px; font-size: 0.93rem; margin-bottom: 12px; }
+ul.plain li, ol.plain li { margin-bottom: 6px; }
+.timeline { list-style: none; padding: 0; font-size: 0.88rem; }
+.timeline li { padding: 10px 0 10px 16px; border-left: 3px solid #e0e0e0; margin-left: 4px; position: relative; }
+.timeline li .date { font-weight: bold; color: #0f3460; display: block; font-size: 0.82rem; }
+.timeline li.key { border-left-color: #e53935; background: #fff5f7; }
+.timeline li.key .date { color: #c62828; }
+.timeline li.quiet { border-left-color: #4caf50; background: #f1f8f2; }
+.timeline li.quiet .date { color: #2e7d32; }
+.timeline li.mtg { border-left-color: #1e88e5; background: #e8f2fd; }
+.timeline li.mtg .date { color: #0d47a1; }
+.action-card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: #fff; }
+.action-card .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.action-card .head .title { font-weight: bold; font-size: 0.98rem; color: #16213e; }
+.action-card p { font-size: 0.88rem; margin-bottom: 6px; }
+.action-card .meta { font-size: 0.78rem; color: #777; }
+.pri { display: inline-block; font-size: 0.7rem; padding: 3px 9px; border-radius: 4px; font-weight: bold; color: #fff; white-space: nowrap; }
+.pri-1 { background: #e53935; }
+.pri-2 { background: #ff9800; }
+.pri-3 { background: #1e88e5; }
+.pri-4 { background: #9e9e9e; }
+.quote { background: #f5f7fa; border-left: 4px solid #9fb3c8; padding: 16px 18px; margin: 14px 0; border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+.quote p:last-child { margin-bottom: 0; }
+.hero { background: linear-gradient(135deg, #16213e 0%, #0f3460 100%); color: #fff; border-radius: 14px; padding: 28px; margin-bottom: 20px; }
+.hero .eyebrow { font-size: 0.75rem; letter-spacing: .08em; color: #ffd54f; font-weight: bold; margin-bottom: 6px; }
+.hero h2.hero-title { color: #fff; border: none; margin: 0 0 18px; padding: 0; font-size: 1.15rem; }
+.hero ol { list-style: none; padding: 0; margin: 0; counter-reset: pt; }
+.hero ol li { counter-increment: pt; padding: 16px 0 16px 46px; position: relative; border-top: 1px solid rgba(255,255,255,.18); font-size: 0.95rem; line-height: 1.8; }
+.hero ol li:first-child { border-top: none; padding-top: 0; }
+.hero ol li::before { content: counter(pt); position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: #ffd54f; color: #16213e; font-weight: bold; text-align: center; line-height: 30px; font-size: 0.9rem; }
+.hero ol li:first-child::before { top: 0; }
+.hero strong { color: #ffd54f; }
+.myth-item { border-radius: 8px; padding: 14px 16px; font-size: 0.92rem; margin-bottom: 10px; }
+.myth-x { background: #fce4ec; border-left: 4px solid #e53935; }
+.myth-o { background: #e8f5e9; border-left: 4px solid #4caf50; }
+.myth-item .tag { display: inline-block; font-weight: bold; font-size: 0.75rem; padding: 2px 9px; border-radius: 4px; margin-right: 8px; color: #fff; vertical-align: 1px; }
+.myth-x .tag { background: #e53935; }
+.myth-o .tag { background: #4caf50; }
+.big-deny { background: #fff; border: 3px solid #e53935; border-radius: 12px; padding: 22px; margin: 18px 0; text-align: center; }
+.big-deny .lead { font-size: 1.05rem; font-weight: bold; color: #c62828; line-height: 1.8; }
+.big-deny .sub { font-size: 0.88rem; color: #555; margin-top: 10px; }
+.footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 0.8rem; color: #888; }
+@media (max-width: 640px) {
+  .container { padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; }
+}
+
+.chart-wrap { overflow-x:auto; }
+.legend { font-size:.8rem; color:#555; margin-top:6px; }
+.legend span { display:inline-block; margin-right:14px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+.up { color:#2e7d32; font-weight:bold; } .down { color:#c62828; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Googleビジネスプロフィール パフォーマンスチェック（11月）</h1>
+<p class="subtitle">買取大吉 金沢増泉店　2026年12月3日　作成：Honoka<br>データ期間：2026年11月1日〜30日（比較対象：10月・9月）／出典：ビジネスプロフィール管理画面「パフォーマンス」</p>
+
+<div class="toc">
+  <h3>目次</h3>
+  <ol>
+    <li><a href="#s1">結論</a></li>
+    <li><a href="#s2">10月と11月の比較</a></li>
+    <li><a href="#s3">日別の推移：9月末の「回復」は続かなかった</a></li>
+    <li><a href="#s4">見に来る人の中身：マップが増え、指名検索が減った</a></li>
+    <li><a href="#s5">前回（10/7）の見立ての答え合わせ</a></li>
+    <li><a href="#s6">プロフィール自体の健康診断</a></li>
+    <li><a href="#s7">次のアクション</a></li>
+  </ol>
+</div>
+
+<h2 id="s1"><span class="section-num">1</span>結論</h2>
+
+<div class="hero">
+  <div class="eyebrow">SUMMARY</div>
+  <h2 class="hero-title">11月は10月とほぼ同じ数字で、「横ばい」です。悪化はしていませんが、9月に下がった「見た人が行動する割合」は戻っていません</h2>
+  <ol>
+    <li><strong>電話・ルート検索・ウェブサイトクリックの合計は 124件 → 121件（−2%）。</strong>電話 16 → 15件、ルート検索 90 → 91件、ウェブサイト 18 → 15件と、どれもほぼ同じです。1日あたりは10月・11月とも <strong>4.0件</strong>です。</li>
+    <li><strong>プロフィールを見た人は 5,303人 → 5,244人（−1%）。</strong>見られる数は5,000人台で安定しています。一方で<strong>見た人が行動する割合は 9月・10月・11月と3か月続けて 2.3%</strong>で、8月（5.5%）の半分以下のままです。</li>
+    <li><strong>課題は前回から変わらず「見た後に背中を押す材料」です。</strong>特に<strong>11月の新しいクチコミは0件</strong>（10/7から2か月で16件 → 17件）。年末の買取需要が増える前に、クチコミと年末年始の営業時間登録を片づけたいところです。</li>
+  </ol>
+</div>
+
+<div class="caution-box">
+<strong>前回と同じお断りです。</strong>ビジネスプロフィールの数字には、広告の電話ボタンから直接かかった電話などは含まれません。<strong>「本当に問い合わせが増えた・減ったか」は、お店の0120番号の着信件数・来店数と突き合わせて確定させてください</strong>（第7章）。
+</div>
+
+<h2 id="s2"><span class="section-num">2</span>10月と11月の比較</h2>
+
+<div class="stat-grid">
+  <div class="stat-item"><div class="label">問い合わせ行動 合計</div><div class="value">121件</div><div class="sub">10月 124件 → −2%</div></div>
+  <div class="stat-item"><div class="label">電話</div><div class="value">15件</div><div class="sub">10月 16件 → −1件</div></div>
+  <div class="stat-item"><div class="label">ルート検索</div><div class="value">91件</div><div class="sub">10月 90件 → +1件</div></div>
+  <div class="stat-item"><div class="label">プロフィール閲覧者数</div><div class="value">5,244人</div><div class="sub">10月 5,303人 → −1%</div></div>
+  <div class="stat-item warn"><div class="label">行動率</div><div class="value">2.3%</div><div class="sub">3か月連続で横ばい（8月 5.5%）</div></div>
+</div>
+
+<div class="card">
+<div class="overflow-x">
+<table>
+<tr><th>指標</th><th class="num">8月</th><th class="num">9月</th><th class="num">10月</th><th class="num">11月</th><th class="num">10月→11月</th></tr>
+<tr class="highlight"><td>問い合わせ行動 合計</td><td class="num">217</td><td class="num">116</td><td class="num">124</td><td class="num">121</td><td class="num">−2%</td></tr>
+<tr><td>　うち 電話</td><td class="num">41</td><td class="num">26</td><td class="num">16</td><td class="num">15</td><td class="num">−1件</td></tr>
+<tr><td>　うち ルート検索</td><td class="num">129</td><td class="num">75</td><td class="num">90</td><td class="num">91</td><td class="num">+1件</td></tr>
+<tr><td>　うち ウェブサイトクリック</td><td class="num">47</td><td class="num">15</td><td class="num">18</td><td class="num">15</td><td class="num">−3件</td></tr>
+<tr><td>1日あたりの問い合わせ行動</td><td class="num">7.0</td><td class="num">3.9</td><td class="num">4.0</td><td class="num">4.0</td><td class="num">±0</td></tr>
+<tr><td>プロフィール閲覧者数</td><td class="num">3,938</td><td class="num">4,974</td><td class="num">5,303</td><td class="num">5,244</td><td class="num">−1%</td></tr>
+<tr><td>　うち Googleマップ（スマホ）</td><td class="num">2,100</td><td class="num">2,787</td><td class="num">3,578</td><td class="num">3,794</td><td class="num"><span class="up">+6%</span></td></tr>
+<tr><td>　うち Google検索（スマホ）</td><td class="num">1,471</td><td class="num">1,733</td><td class="num">1,328</td><td class="num">1,118</td><td class="num"><span class="down">−16%</span></td></tr>
+<tr><td>　うち パソコン（検索＋マップ）</td><td class="num">—</td><td class="num">454</td><td class="num">397</td><td class="num">332</td><td class="num">−16%</td></tr>
+<tr><td>表示につながった検索数</td><td class="num">1,674</td><td class="num">1,609</td><td class="num">1,624</td><td class="num">集計中</td><td class="num">—</td></tr>
+<tr class="danger-row"><td>行動率（問い合わせ行動 ÷ 閲覧者数）</td><td class="num">5.5%</td><td class="num">2.3%</td><td class="num">2.3%</td><td class="num">2.3%</td><td class="num">横ばい</td></tr>
+</table>
+</div>
+<p style="font-size:.85rem;color:#666;">※合計は画面上部の大きな数字ではなく、日別の数字を足したものです（上部の数字は表示が崩れることがあるため）。<br>※9月の閲覧者数・検索数は、Google側で後から数字が更新されたため、前回レポート（4,874人／1,509回）と少し違います。今回取り直した数字に揃えています。<br>※11月の検索語句は、Googleの画面で「近日中にご利用いただけます」となっており、まだ見られません。</p>
+</div>
+
+<div class="concept-box">
+<strong>一番大事な読み方：</strong>露出（閲覧者数）は横ばい、行動率も横ばい。だから問い合わせも横ばいです。<strong>問い合わせを増やすには、閲覧者を増やすか、行動率を上げるかのどちらか</strong>しかありません。今は行動率が8月の半分以下なので、まずこちらに手を打つほうが効率的です。
+</div>
+
+<div class="info-box">
+<strong>ウェブサイトクリック（15件）は引き続き問題ありません。</strong>ボタンの先は本部サイトではなくInstagramにしています（本部への問い合わせ流出を防ぐため）。
+</div>
+
+<h2 id="s3"><span class="section-num">3</span>日別の推移：9月末の「回復」は続かなかった</h2>
+
+<div class="card">
+<h3>問い合わせ行動（電話＋ルート＋サイト）の日別推移　10月〜11月</h3>
+<div class="chart-wrap">
+<svg viewBox="0 0 880 260" width="100%" style="min-width:640px" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+<line x1="34" x2="870" y1="220.0" y2="220.0" stroke="#e5e5e5"/><text x="28" y="224.0" font-size="10" text-anchor="end" fill="#888">0</text>
+<line x1="34" x2="870" y1="169.0" y2="169.0" stroke="#e5e5e5"/><text x="28" y="173.0" font-size="10" text-anchor="end" fill="#888">4</text>
+<line x1="34" x2="870" y1="118.0" y2="118.0" stroke="#e5e5e5"/><text x="28" y="122.0" font-size="10" text-anchor="end" fill="#888">8</text>
+<line x1="34" x2="870" y1="67.0" y2="67.0" stroke="#e5e5e5"/><text x="28" y="71.0" font-size="10" text-anchor="end" fill="#888">12</text>
+<line x1="34" x2="870" y1="16.0" y2="16.0" stroke="#e5e5e5"/><text x="28" y="20.0" font-size="10" text-anchor="end" fill="#888">16</text>
+<line x1="34" x2="870" y1="169.0" y2="169.0" stroke="#e53935" stroke-dasharray="4 3"/>
+<line x1="34" x2="870" y1="114.2" y2="114.2" stroke="#4caf50" stroke-dasharray="2 3"/>
+<rect x="36.0" y="194.5" width="10.7" height="25.5" fill="#9fb3c8" rx="1"><title>10/1: 2件</title></rect>
+<text x="41.3" y="234" font-size="10" text-anchor="middle" fill="#555">10/1</text>
+<rect x="49.7" y="207.2" width="10.7" height="12.8" fill="#9fb3c8" rx="1"><title>10/2: 1件</title></rect>
+<rect x="63.3" y="194.5" width="10.7" height="25.5" fill="#9fb3c8" rx="1"><title>10/3: 2件</title></rect>
+<rect x="77.0" y="79.8" width="10.7" height="140.2" fill="#9fb3c8" rx="1"><title>10/4: 11件</title></rect>
+<rect x="90.7" y="194.5" width="10.7" height="25.5" fill="#9fb3c8" rx="1"><title>10/5: 2件</title></rect>
+<rect x="104.4" y="220.0" width="10.7" height="0.0" fill="#9fb3c8" rx="1"><title>10/6: 0件</title></rect>
+<rect x="118.0" y="143.5" width="10.7" height="76.5" fill="#9fb3c8" rx="1"><title>10/7: 6件</title></rect>
+<rect x="131.7" y="207.2" width="10.7" height="12.8" fill="#9fb3c8" rx="1"><title>10/8: 1件</title></rect>
+<rect x="145.4" y="156.2" width="10.7" height="63.8" fill="#9fb3c8" rx="1"><title>10/9: 5件</title></rect>
+<rect x="159.0" y="181.8" width="10.7" height="38.2" fill="#9fb3c8" rx="1"><title>10/10: 3件</title></rect>
+<rect x="172.7" y="181.8" width="10.7" height="38.2" fill="#9fb3c8" rx="1"><title>10/11: 3件</title></rect>
+<rect x="186.4" y="194.5" width="10.7" height="25.5" fill="#ff9800" rx="1"><title>10/12: 2件</title></rect>
+<text x="191.7" y="234" font-size="10" text-anchor="middle" fill="#e65100">10/12</text>
+<rect x="200.1" y="130.8" width="10.7" height="89.2" fill="#9fb3c8" rx="1"><title>10/13: 7件</title></rect>
+<rect x="213.7" y="130.8" width="10.7" height="89.2" fill="#9fb3c8" rx="1"><title>10/14: 7件</title></rect>
+<rect x="227.4" y="220.0" width="10.7" height="0.0" fill="#9fb3c8" rx="1"><title>10/15: 0件</title></rect>
+<text x="232.7" y="234" font-size="10" text-anchor="middle" fill="#555">10/15</text>
+<rect x="241.1" y="207.2" width="10.7" height="12.8" fill="#9fb3c8" rx="1"><title>10/16: 1件</title></rect>
+<rect x="254.8" y="169.0" width="10.7" height="51.0" fill="#9fb3c8" rx="1"><title>10/17: 4件</title></rect>
+<rect x="268.4" y="105.2" width="10.7" height="114.8" fill="#9fb3c8" rx="1"><title>10/18: 9件</title></rect>
+<rect x="282.1" y="181.8" width="10.7" height="38.2" fill="#9fb3c8" rx="1"><title>10/19: 3件</title></rect>
+<rect x="295.8" y="169.0" width="10.7" height="51.0" fill="#9fb3c8" rx="1"><title>10/20: 4件</title></rect>
+<rect x="309.4" y="194.5" width="10.7" height="25.5" fill="#9fb3c8" rx="1"><title>10/21: 2件</title></rect>
+<rect x="323.1" y="194.5" width="10.7" height="25.5" fill="#9fb3c8" rx="1"><title>10/22: 2件</title></rect>
+<rect x="336.8" y="169.0" width="10.7" height="51.0" fill="#9fb3c8" rx="1"><title>10/23: 4件</title></rect>
+<rect x="350.5" y="143.5" width="10.7" height="76.5" fill="#9fb3c8" rx="1"><title>10/24: 6件</title></rect>
+<rect x="364.1" y="220.0" width="10.7" height="0.0" fill="#9fb3c8" rx="1"><title>10/25: 0件</title></rect>
+<rect x="377.8" y="207.2" width="10.7" height="12.8" fill="#9fb3c8" rx="1"><title>10/26: 1件</title></rect>
+<rect x="391.5" y="143.5" width="10.7" height="76.5" fill="#9fb3c8" rx="1"><title>10/27: 6件</title></rect>
+<rect x="405.1" y="207.2" width="10.7" height="12.8" fill="#9fb3c8" rx="1"><title>10/28: 1件</title></rect>
+<rect x="418.8" y="67.0" width="10.7" height="153.0" fill="#9fb3c8" rx="1"><title>10/29: 12件</title></rect>
+<rect x="432.5" y="67.0" width="10.7" height="153.0" fill="#9fb3c8" rx="1"><title>10/30: 12件</title></rect>
+<rect x="446.2" y="156.2" width="10.7" height="63.8" fill="#9fb3c8" rx="1"><title>10/31: 5件</title></rect>
+<rect x="459.8" y="156.2" width="10.7" height="63.8" fill="#0f3460" rx="1"><title>11/1: 5件</title></rect>
+<text x="465.2" y="234" font-size="10" text-anchor="middle" fill="#555">11/1</text>
+<rect x="473.5" y="181.8" width="10.7" height="38.2" fill="#0f3460" rx="1"><title>11/2: 3件</title></rect>
+<rect x="487.2" y="220.0" width="10.7" height="0.0" fill="#ff9800" rx="1"><title>11/3: 0件</title></rect>
+<text x="492.5" y="234" font-size="10" text-anchor="middle" fill="#e65100">11/3</text>
+<text x="492.5" y="214" font-size="10" text-anchor="middle" fill="#e65100" font-weight="bold">0</text>
+<rect x="500.9" y="181.8" width="10.7" height="38.2" fill="#0f3460" rx="1"><title>11/4: 3件</title></rect>
+<rect x="514.5" y="79.8" width="10.7" height="140.2" fill="#0f3460" rx="1"><title>11/5: 11件</title></rect>
+<rect x="528.2" y="220.0" width="10.7" height="0.0" fill="#0f3460" rx="1"><title>11/6: 0件</title></rect>
+<rect x="541.9" y="79.8" width="10.7" height="140.2" fill="#0f3460" rx="1"><title>11/7: 11件</title></rect>
+<rect x="555.5" y="118.0" width="10.7" height="102.0" fill="#0f3460" rx="1"><title>11/8: 8件</title></rect>
+<rect x="569.2" y="143.5" width="10.7" height="76.5" fill="#0f3460" rx="1"><title>11/9: 6件</title></rect>
+<rect x="582.9" y="194.5" width="10.7" height="25.5" fill="#0f3460" rx="1"><title>11/10: 2件</title></rect>
+<rect x="596.6" y="207.2" width="10.7" height="12.8" fill="#0f3460" rx="1"><title>11/11: 1件</title></rect>
+<rect x="610.2" y="194.5" width="10.7" height="25.5" fill="#0f3460" rx="1"><title>11/12: 2件</title></rect>
+<rect x="623.9" y="207.2" width="10.7" height="12.8" fill="#0f3460" rx="1"><title>11/13: 1件</title></rect>
+<rect x="637.6" y="181.8" width="10.7" height="38.2" fill="#0f3460" rx="1"><title>11/14: 3件</title></rect>
+<rect x="651.2" y="143.5" width="10.7" height="76.5" fill="#0f3460" rx="1"><title>11/15: 6件</title></rect>
+<text x="656.6" y="234" font-size="10" text-anchor="middle" fill="#555">11/15</text>
+<rect x="664.9" y="207.2" width="10.7" height="12.8" fill="#0f3460" rx="1"><title>11/16: 1件</title></rect>
+<rect x="678.6" y="67.0" width="10.7" height="153.0" fill="#0f3460" rx="1"><title>11/17: 12件</title></rect>
+<rect x="692.3" y="220.0" width="10.7" height="0.0" fill="#0f3460" rx="1"><title>11/18: 0件</title></rect>
+<rect x="705.9" y="194.5" width="10.7" height="25.5" fill="#0f3460" rx="1"><title>11/19: 2件</title></rect>
+<rect x="719.6" y="181.8" width="10.7" height="38.2" fill="#0f3460" rx="1"><title>11/20: 3件</title></rect>
+<rect x="733.3" y="194.5" width="10.7" height="25.5" fill="#0f3460" rx="1"><title>11/21: 2件</title></rect>
+<rect x="747.0" y="169.0" width="10.7" height="51.0" fill="#0f3460" rx="1"><title>11/22: 4件</title></rect>
+<rect x="760.6" y="220.0" width="10.7" height="0.0" fill="#ff9800" rx="1"><title>11/23: 0件</title></rect>
+<text x="766.0" y="234" font-size="10" text-anchor="middle" fill="#e65100">11/23</text>
+<text x="766.0" y="214" font-size="10" text-anchor="middle" fill="#e65100" font-weight="bold">0</text>
+<rect x="774.3" y="169.0" width="10.7" height="51.0" fill="#0f3460" rx="1"><title>11/24: 4件</title></rect>
+<rect x="788.0" y="41.5" width="10.7" height="178.5" fill="#0f3460" rx="1"><title>11/25: 14件</title></rect>
+<rect x="801.6" y="143.5" width="10.7" height="76.5" fill="#0f3460" rx="1"><title>11/26: 6件</title></rect>
+<rect x="815.3" y="143.5" width="10.7" height="76.5" fill="#0f3460" rx="1"><title>11/27: 6件</title></rect>
+<rect x="829.0" y="169.0" width="10.7" height="51.0" fill="#0f3460" rx="1"><title>11/28: 4件</title></rect>
+<rect x="842.7" y="207.2" width="10.7" height="12.8" fill="#0f3460" rx="1"><title>11/29: 1件</title></rect>
+<rect x="856.3" y="220.0" width="10.7" height="0.0" fill="#0f3460" rx="1"><title>11/30: 0件</title></rect>
+<text x="861.7" y="234" font-size="10" text-anchor="middle" fill="#555">11/30</text>
+</svg>
+</div>
+<div class="legend"><span><i style="background:#9fb3c8"></i>10月</span><span><i style="background:#0f3460"></i>11月</span><span><i style="background:#ff9800"></i>祝日</span><span style="color:#c62828">- - 赤点線：1日平均 4.0件（10月・11月とも）</span><span style="color:#2e7d32">··· 緑点線：9/28〜9/30の水準（8.3件/日）</span></div>
+
+<div class="overflow-x" style="margin-top:16px;">
+<table>
+<tr><th>期間</th><th class="num">日数</th><th class="num">合計</th><th class="num">1日あたり</th><th class="num">電話</th><th class="num">ルート</th></tr>
+<tr><td>9/28〜9/30（前回「回復」と見た期間）</td><td class="num">3</td><td class="num">25</td><td class="num">8.3</td><td class="num">0</td><td class="num">25</td></tr>
+<tr><td>10月</td><td class="num">31</td><td class="num">124</td><td class="num">4.0</td><td class="num">16</td><td class="num">90</td></tr>
+<tr><td>11/1〜11/15</td><td class="num">15</td><td class="num">62</td><td class="num">4.1</td><td class="num">9</td><td class="num">46</td></tr>
+<tr><td>11/16〜11/30</td><td class="num">15</td><td class="num">59</td><td class="num">3.9</td><td class="num">6</td><td class="num">45</td></tr>
+</table>
+</div>
+</div>
+
+<div class="caution-box">
+<strong>9/28〜9/30の1日8.3件は一時的な山でした。</strong>10月・11月はどちらも1日4.0件で落ち着いています。9月前半（6.1件）や8月（7.0件）の水準には戻っていません。
+</div>
+
+<div class="card">
+<h3>日別で気づいたこと</h3>
+<ul class="plain">
+  <li><strong>行動の75%はルート検索</strong>（121件中91件）。10件を超えた日（11/5・11/7・11/17・11/25）は、ほぼルート検索だけで伸びています。マップでお店を見つけて、そのまま来店ルートを調べる流れが中心です。</li>
+  <li><strong>祝日の 11/3（文化の日）と 11/23（勤労感謝の日の振替休日）が、どちらも0件でした。</strong>10月の祝日（10/12）は2件ありました。たまたまの可能性もありますが、<u>この2日にお店が休みだったか、マップ上で営業時間がどう表示されていたか</u>は確認させてください（第7章）。</li>
+  <li>11/29〜11/30は1件・0件です。Googleの反映遅れ（直近3〜4日は0になりやすい）の可能性があり、数日後に少し増えるかもしれません。</li>
+</ul>
+</div>
+
+<h2 id="s4"><span class="section-num">4</span>見に来る人の中身：マップが増え、指名検索が減った</h2>
+
+<div class="card">
+<h3>① マップで見る人が増え、検索で見る人が2か月続けて減少</h3>
+<table>
+<tr><th>見られた場所</th><th class="num">9月</th><th class="num">10月</th><th class="num">11月</th><th class="num">割合（11月）</th></tr>
+<tr><td>Googleマップ（スマホ）</td><td class="num">2,787</td><td class="num">3,578</td><td class="num">3,794</td><td class="num">72%</td></tr>
+<tr><td>Google検索（スマホ）</td><td class="num">1,733</td><td class="num">1,328</td><td class="num">1,118</td><td class="num">21%</td></tr>
+<tr><td>Google検索（パソコン）</td><td class="num">252</td><td class="num">237</td><td class="num">198</td><td class="num">4%</td></tr>
+<tr><td>Googleマップ（パソコン）</td><td class="num">202</td><td class="num">160</td><td class="num">134</td><td class="num">3%</td></tr>
+</table>
+<p style="margin-top:10px;">マップの割合は 56% → 67% → 72% と上がり続けています。GBPに誘導するP-MAX（map誘導p-max）がマップ中心に出ている影響と考えられます。マップで見る人はルート検索を押しやすいので、ルート検索が保たれているのはこのおかげです。</p>
+</div>
+
+<div class="card">
+<h3>② 検索語句：「買取大吉」での表示が減り、他店名での表示が増加（9月→10月）</h3>
+<div class="overflow-x">
+<table>
+<tr><th>検索語句</th><th class="num">9月</th><th class="num">10月</th><th class="num">変化</th><th>種類</th></tr>
+<tr class="danger-row"><td>買取大吉</td><td class="num">511</td><td class="num">390</td><td class="num"><span class="down">−121</span></td><td>指名</td></tr>
+<tr><td>大吉</td><td class="num">113</td><td class="num">100</td><td class="num">−13</td><td>指名</td></tr>
+<tr><td>大吉 金沢</td><td class="num">73</td><td class="num">58</td><td class="num">−15</td><td>指名</td></tr>
+<tr><td>買取大吉 金沢</td><td class="num">71</td><td class="num">58</td><td class="num">−13</td><td>指名</td></tr>
+<tr class="highlight"><td>セカンドストリート</td><td class="num">175</td><td class="num">293</td><td class="num"><span class="up">+118</span></td><td>他店名</td></tr>
+<tr class="highlight"><td>ハードオフ</td><td class="num">163</td><td class="num">182</td><td class="num">+19</td><td>他店名</td></tr>
+<tr class="highlight"><td>セカスト</td><td class="num">83</td><td class="num">119</td><td class="num">+36</td><td>他店名</td></tr>
+<tr><td>買取</td><td class="num">56</td><td class="num">57</td><td class="num">+1</td><td>一般</td></tr>
+<tr><td>リサイクル ショップ</td><td class="num">43</td><td class="num">34</td><td class="num">−9</td><td>一般</td></tr>
+<tr><td>金買取 金沢／金沢 金買取</td><td class="num">54</td><td class="num">34</td><td class="num"><span class="down">−20</span></td><td>商材</td></tr>
+<tr><td>金沢 時計買取</td><td class="num">37</td><td class="num">17</td><td class="num">−20</td><td>商材</td></tr>
+<tr><td>時計買取 金沢</td><td class="num">—</td><td class="num">19</td><td class="num">—</td><td>商材</td></tr>
+</table>
+</div>
+<p style="font-size:.85rem;color:#666;">※10月の新顔：「キングファミリー」34、「hard off」39、「2nd street」25、「オフハウス」18、「金券ショップ」17、「質屋」16、「買取専門店 大吉」27、「大吉 買取」26。<br>※15回未満の語句は「15未満」としか表示されないため、合計は一致しません。11月分は未公開です。</p>
+</div>
+
+<div class="warn-box">
+<strong>「買取大吉」などの指名検索（上位4語）は 768 → 606回（−21%）。</strong>他店名（セカンドストリート・ハードオフ・セカスト）は 421 → 594回（+41%）でした。他店名で探していた人は「たまたま目に入った」だけのことが多く、行動率が上がりにくい層です。<br>
+指名検索の減少は、<u>オープン直後の話題性が落ち着いた</u>ことや、<u>「買取大吉」で探した人が近くの他の大吉（ラパーク金沢店・金沢野町店・金沢西南部店）に流れている</u>可能性があります。11月の検索語句が見られるようになったら、続いているか確認します。
+</div>
+
+<h2 id="s5"><span class="section-num">5</span>前回（10/7）の見立ての答え合わせ</h2>
+
+<div class="myth-item myth-x"><span class="tag">前回の見立て</span>9/28〜9/30に1日8.3件まで戻ったので、広告の入れ替えによる落ち込みは終わり、回復に向かっている。</div>
+<div class="myth-item myth-o"><span class="tag">実際</span>10月・11月とも<strong>1日4.0件</strong>で、9月の落ち込み期間（2.4件）よりは上だが、8月（7.0件）の水準には戻っていません。9月末の山は一時的なものでした。</div>
+
+<div class="caution-box">
+<strong>見立てをこう修正します：</strong>広告の入れ替え直後の「空白期間」は確かにありました（9/8〜9/27）。ただ、その後落ち着いた水準は8月より低いままです。<strong>原因は広告だけでなく、指名検索の減少と、他店名で見に来る人の増加で「見た人の質」が変わったこと</strong>も大きいと見ています。広告予算を増やして露出を増やしても行動率2.3%のままなら、問い合わせは比例してしか増えません。先にプロフィールの中身（クチコミ・写真）を強くするのが筋です。
+</div>
+
+<h2 id="s6"><span class="section-num">6</span>プロフィール自体の健康診断</h2>
+
+<div class="card">
+<table>
+<tr><th>項目</th><th>状態</th><th>評価</th></tr>
+<tr><td>掲載状況・オーナー確認</td><td>確認済み、プロフィールの強度「良好」</td><td><span class="badge badge-ok">問題なし</span></td></tr>
+<tr class="danger-row"><td>クチコミ</td><td>17件・平均4.7、低評価なし。<strong>ただし10/7（16件）からの2か月で+1件だけ。最新は5週間前で、11月は0件</strong></td><td><span class="badge badge-danger">要対応</span></td></tr>
+<tr><td>クチコミへの返信</td><td>すべて返信済み（未返信なし）</td><td><span class="badge badge-ok">問題なし</span></td></tr>
+<tr><td>投稿（最新情報）</td><td>「年末の大掃除で記念硬貨」など季節に合わせた投稿が続いている</td><td><span class="badge badge-ok">良好</span></td></tr>
+<tr><td>電話番号・住所</td><td>0120-148-808／増泉4-1-1 101 で正しく表示</td><td><span class="badge badge-ok">問題なし</span></td></tr>
+<tr><td>ウェブサイトボタン</td><td>Instagramを設定（本部サイトへの流出防止のため意図的）</td><td><span class="badge badge-ok">意図どおり</span></td></tr>
+<tr class="highlight"><td>年末年始の営業時間</td><td>Googleから「元日に備えましょう（祝日・休日の営業時間を更新）」という案内が出ています</td><td><span class="badge badge-warn">要対応</span></td></tr>
+<tr class="highlight"><td>外部サイトの店舗情報</td><td>本部サイトの店舗一覧に「定休日：日曜日」の記載が<strong>まだ残っています</strong>（プロフィールは年中無休）。10/7から変わっていません</td><td><span class="badge badge-warn">要確認</span></td></tr>
+</table>
+</div>
+
+<div class="info-box">
+<strong>参考：広告の画面について。</strong>プロフィールの管理画面に、map誘導p-maxへの「入札単価設定による制限」「予算を+10.4%引き上げ」という提案が出ています。これはGoogleの自動提案なので、<strong>このまま「適用」は押さないでください。</strong>予算をどうするかは、広告レポートの成果と合わせて別途判断します。
+</div>
+
+<h2 id="s7"><span class="section-num">7</span>次のアクション</h2>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-1">優先度 1</span><span class="title">年末年始の営業時間を登録する（12月中旬までに）</span></div>
+  <p>年末年始の営業日・時間を決めて、ビジネスプロフィールの「特別営業時間」に登録します。<strong>年末は大掃除・遺品整理で買取の需要が増える時期</strong>なので、営業している日に「営業時間が変わる可能性あり」と表示されるのは避けたいです。休む日も登録しておけば、来店して閉まっているという事故を防げます。</p>
+  <p class="meta">担当：小林様（年末年始の営業予定のご共有）→ 登録は小林様、または管理権限でHonokaが代行／所要5分</p>
+</div>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-1">優先度 1</span><span class="title">クチコミのお願いを仕組みにする</span></div>
+  <p>11月は0件でした。「お願いしよう」と思っているだけでは増えないので、流れに組み込みます。</p>
+  <ul class="plain">
+    <li><strong>買取が終わったタイミングでQRコードのカードを渡す</strong>（レジ横に置くだけでなく、手渡しで一言添える）</li>
+    <li>QRコードは管理画面の「レビューを依頼」から発行できます。カードのデザインはHonokaが用意します</li>
+    <li><strong>目標：月4件以上（年内に20件超え）</strong></li>
+  </ul>
+  <p class="meta">担当：店舗（お声がけ）／Honoka（QRカード作成）</p>
+</div>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-1">優先度 1</span><span class="title">実際の着信数・来店数・買取件数を教えてください（前回からの継続）</span></div>
+  <p>プロフィールの数字だけでは、広告経由の電話を捉えきれません。<strong>8月〜11月の0120番号の着信件数と来店・成約件数</strong>を月ごとにいただければ、「行動率2.3%」が実際の売上にどう出ているかを確定できます。すでにご共有いただいている場合は、こちらで突き合わせます。</p>
+  <p class="meta">担当：小林様（数字のご共有）→ Honokaが突き合わせ</p>
+</div>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-2">優先度 2</span><span class="title">11/3・11/23（祝日）の営業状況を確認</span></div>
+  <p>2日とも問い合わせ行動が0件でした。お休みだった場合は問題ありません。営業していた場合は、マップ上の表示（営業時間外と出ていなかったか）を確認し、今後の祝日は事前に営業時間を登録します。</p>
+  <p class="meta">担当：小林様（営業していたかのご確認）</p>
+</div>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-2">優先度 2</span><span class="title">写真を追加する（店内・査定スペース・スタッフ）</span></div>
+  <p>他店名で探してきた人に「ここに行ってみよう」と思ってもらう材料です。特に<strong>入りやすさ（明るい店内・個室感・女性スタッフ）</strong>が伝わる写真が効きます。クチコミでも「女性の店員さんが丁寧」という声が出ているので、それを裏づける写真があると強いです。</p>
+  <p class="meta">担当：店舗（撮影）／Honoka（登録）</p>
+</div>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-2">優先度 2</span><span class="title">11月の検索語句が見られるようになったら再確認（12月中旬）</span></div>
+  <p>「買取大吉」での表示が減り続けていないか、近くの他の大吉に流れていないかを確認します。</p>
+  <p class="meta">担当：Honoka</p>
+</div>
+
+<div class="action-card">
+  <div class="head"><span class="pri pri-3">優先度 3</span><span class="title">本部サイトの「定休日：日曜日」表記の修正依頼（前回からの継続）</span></div>
+  <p>検索結果に出る本部サイトの店舗一覧に、プロフィールと食い違う定休日がまだ表示されています。本部ご担当者に修正をお願いできるかご確認ください。</p>
+  <p class="meta">担当：小林様</p>
+</div>
+
+<div class="footer">
+データ取得：2026年12月3日、Googleビジネスプロフィール管理画面（パフォーマンス・クチコミ）より。8月・9月の電話／ルート／ウェブサイトの内訳と8月の数値は「GBPパフォーマンスチェック（10/7）」を参照。<br>
+作成：Honoka Creative Studio
+</div>
+
+</div>
+</body>
+</html>
