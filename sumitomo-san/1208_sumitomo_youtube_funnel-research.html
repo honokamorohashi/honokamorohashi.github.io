@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歯科YouTubeの導線リサーチとKPIの考え方</title>
+<style>
+  :root{
+    --bg:#f7f6f3; --card:#ffffff; --ink:#2b2b2b; --sub:#6b6b6b; --line:#e4e1da;
+    --accent:#7a2e3a; --accent-soft:#f3e7e9; --blue:#2f5d8a; --blue-soft:#e6eef6;
+    --ok:#2e7d4f; --ok-soft:#e5f3ea; --mid:#a8741a; --mid-soft:#fbf1dc; --no:#9a9a9a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.85;font-size:15px;font-weight:400}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:28px 16px}
+  header h1{max-width:960px;margin:0 auto;font-size:22px;font-weight:600;letter-spacing:.02em}
+  main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 22px;margin-bottom:20px}
+  h2{font-size:18px;font-weight:600;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+  h3{font-size:15px;font-weight:600;margin:22px 0 8px;color:var(--accent)}
+  p{margin:0 0 10px}
+  ul{margin:0 0 10px;padding-left:1.3em}
+  li{margin:3px 0}
+  a{color:var(--blue);word-break:break-all}
+  .note{color:var(--sub);font-size:13px}
+  .box{background:var(--bg);border-radius:8px;padding:14px 16px;margin:10px 0}
+  .box.hl{background:var(--accent-soft)}
+  .tbl-wrap{overflow-x:auto;margin:8px 0 12px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+  th{background:var(--bg);font-weight:600;font-size:12.5px;color:var(--sub)}
+  table.mx{min-width:860px}
+  table.mx td.c,table.mx th.c{text-align:center;white-space:nowrap}
+  table.mx tr.self td{background:var(--accent-soft)}
+  .o{color:var(--ok)} .t{color:var(--mid)} .x{color:var(--no)}
+  .legend{font-size:13px;color:var(--sub);margin:4px 0 0}
+  .ch{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .ch.self{border-color:#e3c6cb;background:#fdf8f9}
+  .ch .nm{font-size:15.5px;font-weight:600;margin:0 0 2px}
+  .ch .meta{font-size:13px;color:var(--sub);margin:0 0 8px}
+  .ch .links{font-size:13px;margin:0 0 8px}
+  .ch .quote{font-size:13px;background:var(--bg);border-left:3px solid var(--line);padding:8px 12px;margin:8px 0;white-space:pre-line}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+  .flow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12.5px}
+  .flow span.goal{border-color:#e3c6cb;background:var(--accent-soft)}
+  .flow span.off{border-style:dashed;color:var(--sub)}
+  .flow i{color:var(--sub);font-style:normal;font-size:12px}
+  .grp{font-size:13px;color:var(--sub);margin:26px 0 4px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+  .fig{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+  .fig svg{width:100%;height:auto;display:block}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:700px){ .two{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header><h1>歯科YouTubeの導線リサーチとKPIの考え方</h1></header>
+<main>
+
+<section>
+  <h2>このご報告について</h2>
+  <p>YouTubeから来院につなげている医療系チャンネルが、どのような導線を組んでいるかを調べました。あわせて、その結果をふまえたYouTubeの成果の測り方をまとめています。</p>
+  <p class="note">調査日：2026年12月7日。登録者数・概要欄はYouTubeの公開情報、LINE・予約のリンクは飛び先のページを確認しています（LINEの友だち追加や予約はしていません）。登録者3万人以上のチャンネルを中心に12チャンネルを詳しく調べ、ほかに規模が小さい約10チャンネルを確認しました。</p>
+</section>
+
+<section>
+  <h2>1. 調査でわかったこと</h2>
+  <div class="box hl">
+    <p>YouTubeの動画から、LINE登録・予約・計測までを一続きの導線にしている医療系チャンネルは、多くありませんでした。</p>
+    <ul>
+      <li>12チャンネルのうち、LINE配信ツール・Web予約・YouTube経由の計測の3つがそろっているのは4チャンネル（九段下スターデンタル、竹江渉、Dr.又吉、さくら先生）でした。</li>
+      <li>動画の概要欄の冒頭からYouTube視聴者向けの専用ページ（LP）へ送り、LINE・予約まで一続きにしている形は、今回の調査では当院だけでした。</li>
+      <li>登録者が数万〜数十万人のチャンネルでも、概要欄には電話番号やホームページを並べるだけ、という形が多く見られました。</li>
+    </ul>
+  </div>
+  <p>講座やオンライン商品を販売する発信者の間では、動画ごとの概要欄の1行目に申込ページへのリンクを置き、動画から直接リストを取る「刈り取り型」が一般的です。一方、来院がゴールの医療では、この形をとっているチャンネルは少数でした。</p>
+  <p>当院はすでに、刈り取り型の導線を一通り備えています。そのうえで、医療の予約の多くは、動画を見てすぐ申し込むよりも、検索や地図、口コミなどを行き来してから決まると考えられます。そのため、YouTubeの成果は「概要欄から何人申し込んだか」だけでなく、行き来している途中の動きも合わせて見ることをご提案します（4章・5章）。</p>
+</section>
+
+<section>
+  <h2>2. 導線の比較</h2>
+  <p>各チャンネルの導線を、8つの要素で比べました。</p>
+  <div class="tbl-wrap">
+  <table class="mx">
+    <tr>
+      <th>チャンネル</th><th class="c">登録者</th>
+      <th class="c">概要欄の冒頭に<br>誘導リンク</th>
+      <th class="c">YouTube向け<br>専用LP</th>
+      <th class="c">LINE登録</th>
+      <th class="c">登録特典<br>無料診断</th>
+      <th class="c">LINE配信・<br>顧客管理ツール</th>
+      <th class="c">Web予約</th>
+      <th class="c">YouTube経由<br>の計測</th>
+      <th class="c">ショートから<br>本編へ</th>
+    </tr>
+    <tr class="self"><td>新宿デンタルオフィス（当院）</td><td class="c">38人</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td></tr>
+    <tr><td>九段下スターデンタル（歯科）</td><td class="c">3.1万人</td><td class="c t">△</td><td class="c x">×</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c t">△</td></tr>
+    <tr><td>竹江渉・水の森美容クリニック（美容外科）</td><td class="c">8.4万人</td><td class="c t">△</td><td class="c x">×</td><td class="c o">○</td><td class="c t">△</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c x">－</td></tr>
+    <tr><td>Dr.又吉・シンシア（美容外科）</td><td class="c">4.7万人</td><td class="c o">○</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td></tr>
+    <tr><td>歯医者のさくら先生（歯科）</td><td class="c">6.5万人</td><td class="c t">△</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td></tr>
+    <tr><td>ドラゴン細井・アマソラクリニック（美容外科）</td><td class="c">22.7万人</td><td class="c t">△</td><td class="c x">×</td><td class="c o">○</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c t">△</td><td class="c x">×</td></tr>
+    <tr><td>君のための歯医者さん（歯科）</td><td class="c">7.8万人</td><td class="c o">○</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td></tr>
+    <tr><td>永田浩司・アスクラピア東京（歯科）</td><td class="c">6.8万人</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td></tr>
+    <tr><td>Dr.Ryo（歯科・噛み合わせ）</td><td class="c">315万人</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">－</td></tr>
+    <tr><td>Dr.勝・浅賀歯科医院（歯科）</td><td class="c">9.2万人</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c x">－</td><td class="c x">×</td><td class="c o">○</td></tr>
+    <tr><td>前岡遼馬（歯科）</td><td class="c">16.9万人</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">－</td></tr>
+    <tr><td>なおこ先生（歯科）</td><td class="c">13.6万人</td><td class="c x">×</td><td class="c x">×</td><td class="c t">△</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">－</td></tr>
+    <tr><td>さとう式リンパケア（歯科医師・講座販売）</td><td class="c">84.3万人</td><td class="c o">○</td><td class="c x">×</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c x">×</td><td class="c o">○</td><td class="c o">○</td></tr>
+  </table>
+  </div>
+  <p class="legend">○ あり　△ 一部あり・条件つき　× なし　－ 該当なし・確認できず</p>
+  <ul class="note">
+    <li>登録者数は12月7日時点（当院のみ12月8日時点）。</li>
+    <li>「LINE配信・顧客管理ツール」は、L Message、Lステップ、クリニック向けLINE予約ツール（CLINE）、UTAGEなどの利用が確認できたものを○にしています。LINE公式アカウントの標準機能だけのものは×です。</li>
+    <li>さとう式リンパケアは、LINEの先が来院ではなく講座・物販の案内です。講座販売で一般的な刈り取り型の参考として載せています。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. チャンネルごとの導線</h2>
+  <p>他院のチャンネルの導線を、動画の概要欄からLINE・予約の飛び先まで順にたどりました。リンク先はスマートフォンで開くと、実際の見え方を確認できます。</p>
+
+  <p class="grp">LINE・予約・計測がそろっているチャンネル</p>
+
+  <div class="ch">
+    <p class="nm">九段下スターデンタル（神経を残すセラミック矯正）</p>
+    <p class="meta">歯科｜登録者3.1万人｜ショート最大54万回</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCf0hf2GD4Z9xuWGalAHYkKA" target="_blank">youtube.com/@star_dental</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=gwkd5OZ06p4" target="_blank">youtube.com/watch?v=gwkd5OZ06p4</a></p>
+    <div class="flow"><span>長尺</span><i>→</i><span>概要欄（要約の直後）</span><i>→</i><span>無料カウンセリング予約</span><i>／</i><span>LINE登録（写真1枚で簡易診断）</span><i>→</i><span class="goal">来院</span></div>
+    <div class="quote">神経を残して治療出来るか、24時間ネットで無料カウンセリング予約受付中
+【カウンセリングは全て田中が担当致します】
+公式LINE登録で【2大特典】プレゼント中！【写真1枚でOK】公式LINE簡易診断</div>
+    <p>歯科の中では、導線が一番そろっていました。LINEはL Messageを使い、動画ごとに別の計測コードを付けています（確認できた96本で86種類）。どの動画からLINE登録が来たかまで分けて見ている形です。一方、ショートは2024年11月から投稿が止まっていて、ショートの概要欄にLINEはありません。YouTube専用のLPはなく、予約はホームページのトップへのリンクです。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">真実の美容外科医 竹江渉（水の森美容クリニック）</p>
+    <p class="meta">美容外科｜登録者8.4万人</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCo3qCN17xUuS-bTHxFhiEuA" target="_blank">youtube.com/@Takee_wataru</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=bheg9le54js" target="_blank">youtube.com/watch?v=bheg9le54js</a></p>
+    <div class="flow"><span>動画</span><i>→</i><span>概要欄（ゲスト紹介の後）</span><i>→</i><span>LINE友だち登録＝無料カウンセリング予約</span><i>→</i><span class="goal">来院</span></div>
+    <div class="quote">＜無料カウンセリングのご予約はこちら＞
+※上記のURLからLINEのお友達登録をお願いいたします。</div>
+    <p>「無料カウンセリングの予約＝LINE登録」という1本の導線です。美容クリニック向けのLINE予約ツール（CLINE）と、広告の効果測定ツール（アドエビス）を使い、YouTube経由の人をホームページ経由と分けて数えています。今回の中では、計測の作り込みが一番進んでいました。計測はチャンネル単位で、動画ごとには分けていません。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">美容外科Dr.又吉のコスメディカルCh（シンシア）</p>
+    <p class="meta">美容外科｜登録者4.7万人</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCkvFNia2pmhI0ZJ-SmBhwcg" target="_blank">youtube.com/@CYNTHIA_Dr.Matayoshi</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=OGi6-S0qkCU" target="_blank">長尺 OGi6-S0qkCU</a>／<a href="https://www.youtube.com/shorts/CM4_Lt_IUM0" target="_blank">ショート CM4_Lt_IUM0</a></p>
+    <div class="flow"><span>長尺・ショート</span><i>→</i><span>概要欄1〜2行目</span><i>→</i><span>LINEでカウンセリング予約</span><i>／</i><span>固定コメントの施術別ページ</span><i>→</i><span class="goal">来院</span></div>
+    <div class="quote">＼カウンセリング予約はこちらの公式LINEから！／
+＼公式HPはこちら／（utm_source=youtube 付き）</div>
+    <p>LINEはLステップです。ホームページへのリンクには、リンク先ごとに名前を分けた計測用のパラメータ（UTM）を付けています。固定コメントには、くま治療・二重など悩み別の特設ページを並べています。ショートの概要欄にもLINEがあるのは、今回の中でここだけでした。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">歯医者のさくら先生（赤坂さくら歯科・矯正歯科）</p>
+    <p class="meta">歯科｜登録者6.5万人｜ショート最大160万回</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCC-OnxzXR9XxTOI_9x8aC0w" target="_blank">youtube.com/@dental_sakura</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=8yp2XTRIpc8" target="_blank">youtube.com/watch?v=8yp2XTRIpc8</a></p>
+    <div class="flow"><span>ショート</span><i>→</i><span>関連動画で本編へ</span><i>→</i><span>概要欄（チャンネル登録の後）</span><i>→</i><span>無料相談LINE</span><i>／</i><span>Web予約</span><i>→</i><span class="goal">来院</span></div>
+    <div class="quote">無料相談できる公式LINE
+▼ご予約はHPから</div>
+    <p>LINEはL Messageで、動画・チャンネルのリンク欄・ホームページの3つで計測コードを分けています。予約（Web予約システム）にもYouTube用の計測パラメータが付いています。LINEの登録特典はなく、打ち出しは「無料相談」です。普段のショートの概要欄にLINEはなく、予約URLを置いています。</p>
+  </div>
+
+  <p class="grp">LINEや予約はあるが、一部の要素にとどまるチャンネル</p>
+
+  <div class="ch">
+    <p class="nm">ドラゴン細井 feat アマソラクリニックch</p>
+    <p class="meta">美容外科｜登録者22.7万人</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCvKk23twpijvqlzhSWreySg" target="_blank">youtube.com/@dragon_amasora</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=THPFD1jogAo" target="_blank">youtube.com/watch?v=THPFD1jogAo</a></p>
+    <div class="flow"><span>長尺</span><i>→</i><span>概要欄（出演者・TikTokの後）</span><i>→</i><span>院ごとのLINE（写真を送って無料診察）</span><i>→</i><span class="goal">来院</span></div>
+    <div class="quote">お写真を送っていただければ無料で診察・カウンセリング可能です！
+▼お住まいに近いクリニックの公式LINEからお問い合わせください。▼</div>
+    <p>「写真を送れば無料で診察」という入口を、院ごとのLINEで受けています。LINEは公式アカウントの標準機能で、YouTube用とホームページ用で別のURLを使い分けています。Web予約はなく、概要欄の「カレンダー」はドクターの出勤表です。ショートの概要欄に導線はありません。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">君のための歯医者さん（ドルミーレデンタルオフィス表参道）</p>
+    <p class="meta">歯科｜登録者7.8万人｜ショート最大160万回</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCapjEefgZPm7veFjDLFx0Ag" target="_blank">youtube.com/@kimishika</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=RQFir_OHwsw" target="_blank">youtube.com/watch?v=RQFir_OHwsw</a></p>
+    <div class="flow"><span>長尺</span><i>→</i><span>概要欄1行目</span><i>→</i><span>LINE</span><i>／</i><span>Web予約</span><i>→</i><span class="goal">来院</span></div>
+    <div class="quote">歯医者が怖いあなたへ──
+「眠るだけで終わる治療」の入り口はこちらから！</div>
+    <p>長尺の概要欄1行目に、悩みの言葉と専門の治療（静脈内鎮静）を書いてLINEへ送っています。LINEは公式アカウントの標準機能で、登録特典や計測用のパラメータはありません。LINEの友だちは約1,300人で、登録者の約1.7%です。ショートは2026年6月から投稿がなく、ショートの概要欄に導線はありません。院長インタビュー（ドクターズ・ファイル）には「動画がきっかけで来院される患者さまも増えた」とあります。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">永田浩司【アスクラピア東京】永田歯科</p>
+    <p class="meta">歯科（オールオン4）｜登録者6.8万人｜ショート最大199万回</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UC_576f2H1ua6dvv1t55KHPg" target="_blank">youtube.com/@Asclapia_Tokyo</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=RWrxMMfZfJE" target="_blank">youtube.com/watch?v=RWrxMMfZfJE</a></p>
+    <div class="flow"><span>動画</span><i>→</i><span>概要欄（本文の後）</span><i>→</i><span>電話予約</span><i>／</i><span>Web予約</span><i>／</i><span>オールオン4専用サイト</span><i>→</i><span class="goal">来院</span></div>
+    <p>現在の概要欄は、電話番号・Web予約・専用サイトのリンクです。約1年前の動画には「LINE登録」「無料相談」「遠方向けのオンライン相談」の案内がありましたが、今の動画では外されています。計測用のパラメータはありません。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">Dr.Ryo 原因不明の体調不良克服チャンネル（聖和厚生会）</p>
+    <p class="meta">歯科（噛み合わせ・顎関節）｜登録者315万人｜直近の動画は数千回</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCU9n8ffJ-CVHEj6ZNoMOXnw" target="_blank">youtube.com/@dr_ryo</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=cniERSQoOjY" target="_blank">youtube.com/watch?v=cniERSQoOjY</a></p>
+    <div class="flow"><span>動画</span><i>→</i><span>概要欄（医院紹介の後）</span><i>→</i><span>専用LP（初回相談 60分）</span><i>→</i><span>専用電話</span><i>→</i><span class="goal">来院</span></div>
+    <p>噛み合わせ・顎関節から全身を見るというテーマで、当院と近い分野です。院長の初回相談を専用の枠・専用のLP・専用の電話番号で案内しています。LINE・Web予約・計測はありません。</p>
+  </div>
+
+  <p class="grp">来院への導線がほとんどないチャンネル</p>
+
+  <div class="ch">
+    <p class="nm">Dr.勝 YouTubeチャンネル（浅賀歯科医院）</p>
+    <p class="meta">歯科｜登録者9.2万人｜直近の長尺は数百回</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCi8O_RaMAoPvaJtnkR-zIMQ" target="_blank">youtube.com/channel/UCi8O_RaMAoPvaJtnkR-zIMQ</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=-7rEY4_0Dq4" target="_blank">youtube.com/watch?v=-7rEY4_0Dq4</a></p>
+    <div class="flow"><span>ショート</span><i>→</i><span>本編へ</span><i>→</i><span>概要欄の下部</span><i>→</i><span>LINE（特典なし）</span><i>／</i><span class="off">インプラント・インビザラインの専用HP</span></div>
+    <p>概要欄の本文では「質問はInstagramから」と案内し、LINEは下部にあります。インプラント・インビザラインの専用ホームページはリスティング広告用の作りで、YouTube向けではありません。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">歯科医の暴露チャンネル【前岡遼馬】</p>
+    <p class="meta">歯科｜登録者16.9万人</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCfQqKwY2VNJx_g0JimDVYJg" target="_blank">youtube.com/@MaeokaDental</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=mRUELlT0fuo" target="_blank">youtube.com/watch?v=mRUELlT0fuo</a></p>
+    <div class="flow"><span>動画</span><i>→</i><span>概要欄1行目</span><i>→</i><span class="off">書籍の購入ページ</span><i>／</i><span class="off">LINE（質問・相談）</span><i>／</i><span class="off">歯ブラシ等の商品紹介</span></div>
+    <p>概要欄1行目は著書の購入リンクで、後半は商品紹介のリンクが中心です。LINEは質問・相談用で、予約への導線はありません。</p>
+  </div>
+
+  <div class="ch">
+    <p class="nm">なおこ先生@歯医者（駿河台・デンタルオフィス）</p>
+    <p class="meta">歯科｜登録者13.6万人</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UC6lVC0afS_ZrbKiagKm1SNQ" target="_blank">youtube.com/@naoco_dental</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=2QmXDFeHlnI" target="_blank">youtube.com/watch?v=2QmXDFeHlnI</a></p>
+    <div class="flow"><span>動画</span><i>→</i><span>概要欄</span><i>→</i><span class="off">歯科医院の検索サイト</span><i>／</i><span class="off">ケア用品のWebショップ</span><i>／</i><span class="off">LINE（新商品・求人のお知らせ）</span></div>
+    <p>概要欄は、先生が開発したサービスの導入医院を探すサイト、ケア用品のショップ、新商品・求人を案内するLINEです。ご自身の医院への来院導線は置いていません。</p>
+  </div>
+
+  <p class="grp">参考：講座販売で一般的な刈り取り型</p>
+
+  <div class="ch">
+    <p class="nm">さとう式リンパケア（歯科医師・佐藤青児）</p>
+    <p class="meta">登録者84.3万人｜運営：株式会社ティアラボ</p>
+    <p class="links">チャンネル：<a href="https://www.youtube.com/channel/UCq0g4VJx0J6Mbzt5odSMPyA" target="_blank">youtube.com/@sato_lymph</a><br>確認した動画：<a href="https://www.youtube.com/watch?v=3do7D_0MIbk" target="_blank">youtube.com/watch?v=3do7D_0MIbk</a></p>
+    <div class="flow"><span>ショート「☝本編はコチラ」</span><i>→</i><span>本編</span><i>→</i><span>概要欄1行目</span><i>→</i><span>LINE登録（プレゼント）</span><i>→</i><span class="off">セミナー・講座・物販</span></div>
+    <div class="quote">まだ友達追加してない人へ　佐藤先生と繋がる
+【お友達追加でプレゼント】</div>
+    <p>全動画の概要欄1行目がLINE登録で、登録するとプレゼントが届き、セミナーや講座の案内につながります。LINEは流入元ごとに計測コードを分けています。講座・オンライン商品の発信者で一般的な形で、医院への来院導線（電話のみ）は設計されていません。</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. 刈り取り型と回遊型の違い</h2>
+  <p>YouTubeから来院までの流れには、大きく2つの型があります。</p>
+
+  <h3>刈り取り型：1本の動画から、そのまま申し込みへ</h3>
+  <div class="fig">
+  <svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/></marker></defs>
+    <g font-size="14" text-anchor="middle">
+      <rect x="10" y="40" width="130" height="64" rx="10" fill="#e6eef6"/><text x="75" y="70" fill="#2f5d8a">動画を見る</text><text x="75" y="90" font-size="11.5" fill="#6b6b6b">YouTube</text>
+      <rect x="185" y="40" width="130" height="64" rx="10" fill="#e6eef6"/><text x="250" y="70" fill="#2f5d8a">概要欄の</text><text x="250" y="90" fill="#2f5d8a">リンク</text>
+      <rect x="360" y="40" width="130" height="64" rx="10" fill="#e6eef6"/><text x="425" y="70" fill="#2f5d8a">専用LP</text><text x="425" y="90" font-size="11.5" fill="#6b6b6b">診断・説明</text>
+      <rect x="535" y="40" width="130" height="64" rx="10" fill="#e6eef6"/><text x="600" y="70" fill="#2f5d8a">LINE登録</text><text x="600" y="90" font-size="11.5" fill="#6b6b6b">Web予約</text>
+      <rect x="710" y="40" width="170" height="64" rx="10" fill="#f3e7e9"/><text x="795" y="78" fill="#7a2e3a">申し込み・来院</text>
+    </g>
+    <g stroke="#2f5d8a" stroke-width="2" marker-end="url(#a1)">
+      <line x1="142" y1="72" x2="181" y2="72"/><line x1="317" y1="72" x2="356" y2="72"/><line x1="492" y1="72" x2="531" y2="72"/><line x1="667" y1="72" x2="706" y2="72"/>
+    </g>
+    <text x="450" y="148" text-anchor="middle" font-size="13" fill="#6b6b6b">一本道で、どの動画から何人が申し込んだかを計測リンクで数えられる</text>
+    <text x="450" y="172" text-anchor="middle" font-size="13" fill="#6b6b6b">講座・オンライン商品の販売で一般的（例：さとう式リンパケア）</text>
+  </svg>
+  </div>
+
+  <h3>回遊型：いくつもの接点を行き来してから、来院を決める</h3>
+  <div class="fig">
+  <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Noto Sans JP, sans-serif">
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa9b8"/></marker>
+      <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a2e3a"/></marker>
+    </defs>
+    <circle cx="450" cy="235" r="165" fill="none" stroke="#c9d3de" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M 560 112 A 165 165 0 0 1 612 185" fill="none" stroke="#9aa9b8" stroke-width="2" marker-end="url(#a2)"/>
+    <path d="M 612 290 A 165 165 0 0 1 560 358" fill="none" stroke="#9aa9b8" stroke-width="2" marker-end="url(#a2)"/>
+    <path d="M 340 358 A 165 165 0 0 1 288 290" fill="none" stroke="#9aa9b8" stroke-width="2" marker-end="url(#a2)"/>
+    <path d="M 288 185 A 165 165 0 0 1 340 112" fill="none" stroke="#9aa9b8" stroke-width="2" marker-end="url(#a2)"/>
+    <g font-size="13.5" text-anchor="middle">
+      <rect x="375" y="48" width="150" height="50" rx="25" fill="#e6eef6"/><text x="450" y="70" fill="#2f5d8a">YouTube</text><text x="450" y="88" font-size="11" fill="#6b6b6b">ショート・長尺</text>
+      <rect x="565" y="102" width="150" height="50" rx="25" fill="#e6eef6"/><text x="640" y="124" fill="#2f5d8a">X・SNS</text><text x="640" y="142" font-size="11" fill="#6b6b6b">先生の発信</text>
+      <rect x="620" y="210" width="160" height="50" rx="25" fill="#e6eef6"/><text x="700" y="232" fill="#2f5d8a">医院名で検索</text><text x="700" y="250" font-size="11" fill="#6b6b6b">Google</text>
+      <rect x="565" y="318" width="150" height="50" rx="25" fill="#e6eef6"/><text x="640" y="340" fill="#2f5d8a">Googleマップ</text><text x="640" y="358" font-size="11" fill="#6b6b6b">口コミ・写真</text>
+      <rect x="375" y="372" width="150" height="50" rx="25" fill="#e6eef6"/><text x="450" y="394" fill="#2f5d8a">ホームページ</text><text x="450" y="412" font-size="11" fill="#6b6b6b">治療・料金</text>
+      <rect x="185" y="318" width="150" height="50" rx="25" fill="#e6eef6"/><text x="260" y="340" fill="#2f5d8a">LP・LINE</text><text x="260" y="358" font-size="11" fill="#6b6b6b">顎ズレ診断</text>
+      <rect x="120" y="210" width="160" height="50" rx="25" fill="#e6eef6"/><text x="200" y="232" fill="#2f5d8a">リスティング広告</text><text x="200" y="250" font-size="11" fill="#6b6b6b">悩みで検索</text>
+      <rect x="185" y="102" width="150" height="50" rx="25" fill="#e6eef6"/><text x="260" y="124" fill="#2f5d8a">知人・家族</text><text x="260" y="142" font-size="11" fill="#6b6b6b">紹介・口コミ</text>
+    </g>
+    <circle cx="450" cy="235" r="62" fill="#f3e7e9"/>
+    <text x="450" y="230" text-anchor="middle" font-size="15" fill="#7a2e3a">予約・来院</text>
+    <text x="450" y="252" text-anchor="middle" font-size="11" fill="#7a2e3a">どこからでも</text>
+    <g stroke="#7a2e3a" stroke-width="2" marker-end="url(#a3)">
+      <line x1="617" y1="235" x2="516" y2="235"/>
+      <line x1="590" y1="318" x2="498" y2="278"/>
+      <line x1="450" y1="370" x2="450" y2="301"/>
+      <line x1="282" y1="235" x2="384" y2="235"/>
+    </g>
+    <text x="450" y="458" text-anchor="middle" font-size="13" fill="#6b6b6b">最後に予約した場所が「検索」や「マップ」でも、きっかけはYouTubeだった、ということが起こる</text>
+  </svg>
+  </div>
+
+  <div class="two">
+    <div class="box">
+      <p>刈り取り型</p>
+      <ul>
+        <li>向いているもの：講座・オンライン商品など、その場で申し込めるもの</li>
+        <li>成果の測り方：概要欄のリンクからの申込数</li>
+        <li>計測：リンク1本で追える</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p>回遊型</p>
+      <ul>
+        <li>向いているもの：医療・美容など、比べて検討し、通える距離で選ぶもの</li>
+        <li>成果の測り方：認知の広がりと、医院名での検索・マップの動きを合わせて見る</li>
+        <li>計測：1つの数字では追いきれないため、複数の数字を並べて見る</li>
+      </ul>
+    </div>
+  </div>
+  <p>今回調べた医療系チャンネルの多くは、回遊型を前提にした作りでした。当院のYouTubeは、刈り取り型の導線（概要欄→LP→LINE・予約）を備えたうえで、回遊型の入口も担っています。そのため、両方の数字を並べて見ていくことが、YouTubeの成果を正しくつかむことにつながります。</p>
+</section>
+
+<section>
+  <h2>5. YouTubeの成果の測り方</h2>
+  <p>予約フォームに「当院を知ったきっかけ」のアンケートを入れる方法は、項目が増える分、予約の途中で離脱する方が出るおそれがあります。そこで、予約の手間を増やさずに取れる数字を3段に分けて見ていきます。</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>段階</th><th>見る数字</th><th>取り方</th><th>12月8日時点</th></tr>
+    <tr><td>① 知ってもらえているか</td><td>動画の表示回数<br>視聴回数・視聴者数<br>チャンネル登録者数</td><td>YouTube Studio</td><td>視聴 1.3万回・視聴者 3,331人（直近28日・12/1時点）<br>登録者 38人</td></tr>
+    <tr><td>② YouTubeから直接動いたか</td><td>YouTube経由のLP訪問<br>LPからのLINE登録・予約</td><td>UTAGEの計測リンク</td><td>LP訪問 累計10人（12/1時点）</td></tr>
+    <tr><td>③ 回遊して医院を調べているか</td><td>医院名での検索数<br>Googleマップでの表示・ルート検索・電話<br>ホームページの訪問数</td><td>Google Search Console<br>リスティング広告の指名キャンペーンの表示回数<br>Googleビジネスプロフィール</td><td>12月分から月ごとに記録</td></tr>
+  </table>
+  </div>
+  <h3>③の見方</h3>
+  <ul>
+    <li>医院名での検索やマップの数字は、YouTube以外の理由でも増減します。そのため、YouTubeの視聴回数と同じ月で並べ、動きが重なるかを見ます。</li>
+    <li>ほかの施策（広告の予算など）を大きく変えていない月どうしで比べると、YouTubeの影響を読み取りやすくなります。</li>
+    <li>ショートを多く公開した週の前後で、医院名の検索数に変化があるかも確認します。</li>
+  </ul>
+  <h3>予約の手間を増やさずに「きっかけ」を聞く方法</h3>
+  <ul>
+    <li>来院後の問診票に「当院を知ったきっかけ（複数選択）」を入れる方法です。予約はすでに済んでいるため、離脱にはつながりません。</li>
+    <li>受付やカウンセリングの際に、口頭で一言うかがう方法もあります。</li>
+  </ul>
+  <div class="box">
+    <p>毎月のご報告では、①〜③の数字を同じ表に並べてお伝えします。①が伸び、②と③がそれに続いて動いているかを見ることで、YouTubeが来院にどう関わっているかを確認していきます。</p>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
