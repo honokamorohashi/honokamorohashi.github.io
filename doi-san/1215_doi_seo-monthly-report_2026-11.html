@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SEO月次レポート（11月分）| strategy-career.com | 2026年12月15日</title><style>
+
+  :root {
+    --bg: #FAFAF8; --bg-card: #FFFFFF; --bg-card-alt: #F5F5F2;
+    --text: #1A1A18; --text-muted: #6B6B65; --text-light: #9A9A92;
+    --accent: #2D6A4F; --accent-light: #D8F3DC; --accent-muted: #95D5B2;
+    --warn: #E07A2F; --warn-light: #FFF0E0;
+    --info: #3A6EA5; --info-light: #E0EDF7;
+    --border: #E4E4DF; --border-strong: #C8C8C0;
+    --shadow: rgba(26,26,24,0.06); --radius: 6px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 14px; }
+  .container { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+  .report-header { margin-bottom: 48px; }
+  .report-header .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .report-header h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .report-header .meta { font-size: 13px; color: var(--text-muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .section { margin-bottom: 48px; }
+  .section-title { font-size: 17px; font-weight: 700; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
+  .context-box { background: var(--info-light); border-left: 3px solid var(--info); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin-bottom: 32px; }
+  .context-box h3 { font-size: 14px; font-weight: 700; color: var(--info); margin-bottom: 10px; }
+  .context-box p { font-size: 13px; color: var(--text); margin-bottom: 8px; }
+  .context-box p:last-child { margin-bottom: 0; }
+  .context-box strong { font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: 0 1px 3px var(--shadow); }
+  .kpi-card .kpi-label { font-size: 11px; letter-spacing: 0.06em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+  .kpi-card .kpi-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .kpi-card .kpi-sub { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+  .kpi-value.accent { color: var(--accent); }
+  .kpi-change { font-size: 12px; margin-top: 4px; font-weight: 600; }
+  .kpi-change.positive { color: var(--accent); }
+  .kpi-change.negative { color: var(--warn); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 1px 3px var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+  thead th { background: var(--bg-card-alt); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-strong); white-space: nowrap; position: sticky; top: 0; }
+  thead th.num { text-align: right; }
+  tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-card-alt); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 3px; letter-spacing: 0.02em; }
+  .tag-a { background: var(--accent-light); color: var(--accent); }
+  .tag-b { background: var(--warn-light); color: var(--warn); }
+  .tag-c { background: var(--info-light); color: var(--info); }
+  .tag-pillar { background: var(--accent); color: #fff; }
+  .pos-good { color: var(--accent); font-weight: 600; }
+  .pos-mid { color: var(--warn); }
+  .pos-low { color: var(--text-light); }
+  .no-data { color: var(--text-light); font-style: italic; }
+  .article-link { color: var(--accent); text-decoration: none; font-size: 12px; line-height: 1.4; display: block; }
+  .article-link:hover { text-decoration: underline; }
+  td.article-title-cell { min-width: 220px; }
+  .change { font-size: 11px; display: block; margin-top: 2px; }
+  .change.up { color: var(--accent); }
+  .change.down { color: var(--warn); }
+  .change.flat { color: var(--text-light); }
+  .change.new { color: var(--info); font-weight: 600; }
+  .pub-date { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  @media (max-width: 640px) { .insight-grid { grid-template-columns: 1fr; } }
+  .insight-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .insight-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .insight-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .insight-card .highlight { color: var(--accent); font-weight: 600; }
+  .timeline-note { background: var(--bg-card-alt); border-radius: var(--radius); padding: 24px; margin-bottom: 32px; }
+  .timeline-note h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .timeline-bar { display: flex; align-items: stretch; height: 32px; border-radius: 4px; overflow: hidden; margin-bottom: 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; }
+  .timeline-bar .phase { display: flex; align-items: center; justify-content: center; color: #fff; white-space: nowrap; padding: 0 8px; }
+  .phase-index { background: var(--accent-muted); flex: 1; }
+  .phase-settle { background: var(--warn); opacity: 0.8; flex: 2; }
+  .phase-stable { background: var(--accent); flex: 3; }
+  .timeline-labels { display: flex; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .timeline-labels span { flex: 1; }
+  .timeline-labels span:nth-child(2) { flex: 2; text-align: center; }
+  .timeline-labels span:last-child { flex: 3; text-align: right; }
+  .footer-note { font-size: 12px; color: var(--text-light); border-top: 1px solid var(--border); padding-top: 20px; margin-top: 48px; }
+  @media print {
+    body { font-size: 11px; }
+    .container { max-width: 100%; padding: 0; }
+    table { font-size: 10px; }
+    td.article-title-cell { min-width: 0; max-width: 180px; }
+    .article-link { font-size: 9px; word-break: break-all; }
+    th.num, td.num { padding: 4px 6px; white-space: nowrap; }
+    @page { size: A4; margin: 9mm 10mm; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { page-break-inside: auto; }
+    .section-title, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    tr, .kpi-card, .chart-card, .context-box { break-inside: avoid; page-break-inside: avoid; }
+    .footer-note { margin-top: 10px !important; padding-top: 8px !important; break-before: avoid; }
+  }
+
+
+  .chart-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 16px 8px; margin-bottom: 16px; }
+  .chart-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .chart-card .note { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .legend-dot { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:4px; }
+  .warn-box { background: var(--warn-light); border-left: 3px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin-bottom: 24px; }
+  .warn-box h3 { font-size: 14px; font-weight: 700; color: var(--warn); margin-bottom: 10px; }
+  .warn-box p, .warn-box li { font-size: 13px; margin-bottom: 6px; }
+  .warn-box ul { padding-left: 18px; }
+  .sub { font-size: 11px; color: var(--text-light); font-weight: 400; }
+  .action-list { counter-reset: a; list-style: none; }
+  .action-list li { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px 14px 52px; margin-bottom: 10px; position: relative; font-size: 13px; }
+  .action-list li::before { counter-increment: a; content: counter(a); position: absolute; left: 16px; top: 13px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 12px; text-align: center; line-height: 24px; }
+  .action-list li strong { display: block; margin-bottom: 2px; }
+  .action-list li span { color: var(--text-muted); }
+  .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } .container { padding: 24px 16px 60px; } }
+  .tag { white-space: nowrap; }
+  footer { font-size: 11px; color: var(--text-light); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 40px; }
+</style>
+<style>.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0}.chart-card h4{font-size:13px;margin-bottom:4px}.chart-card .note{font-size:11px;color:var(--text-muted);margin-bottom:8px}h3.sub{font-size:14px;margin:24px 0 10px}ul.plain{font-size:13px;padding-left:18px;margin-bottom:12px}ul.plain li{margin-bottom:6px}</style><style>
+.site-box{background:#FBF7EE;border-left:3px solid #B08D3C;border-radius:0 var(--radius) var(--radius) 0;padding:20px 24px;margin-bottom:24px}
+.site-box h3{font-size:14px;font-weight:700;color:#8A6A22;margin-bottom:10px}
+.site-box p,.site-box li{font-size:13px;margin-bottom:6px}.site-box ul{padding-left:18px}
+.menu-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.menu-row span{font-size:12px;background:#fff;border:1px solid var(--border-strong);border-radius:3px;padding:2px 8px}
+.action-list li .why{display:block;font-size:12px;color:var(--text-muted);margin-top:4px}
+.action-list li .ex{display:block;font-size:12px;margin-top:4px}
+</style></head><body><div class="container">
+<div class="report-header"><div class="eyebrow">SEO Performance Report</div><h1>strategy-career.com 月次SEOレポート（11月分）</h1><div class="meta"><span>計測期間: 2026/11/01 – 11/30（比較: 10/1 – 10/31）</span><span>データ取得日: 2026/12/14</span><span>データ: Google Search Console ＋ Google アナリティクス4</span></div></div>
+
+<div class="context-box"><h3>11月のまとめ</h3>
+<p><strong>クリックは453→744（+64%）、表示回数は4.38万→5.35万（+22%）でした。</strong>指名検索（土居正英・土井正英）のクリックは31→24なので、伸びたのは指名以外の検索です。平均CTRも1.0%→1.4%に上がりました。</p>
+<p><strong>11/11公開の「世界の平均年収ランキング」が、公開から20日で89クリックを取りました。</strong>治安ランキング（111）に次ぐ2番目です。ヨーロッパに絞ったランキング3本も、CTR3.0〜4.5%で安定してクリックを取っています。</p>
+<p><strong>世界全体のお金の話題（税金がない国・GDP・富裕層）は、表示は出てもクリックにつながっていません。</strong>3本で1,549表示に対し10クリックです。</p>
+</div>
+
+<div class="section"><div class="section-title">1. 検索パフォーマンス（Search Console・前月比）</div>
+<div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">合計表示回数</div><div class="kpi-value accent">5.35万</div><div class="kpi-change positive">10月 43,769 → +22%</div><div class="kpi-sub">うち治安の記事が46%</div></div><div class="kpi-card"><div class="kpi-label">合計クリック数</div><div class="kpi-value accent">744</div><div class="kpi-change positive">10月 453 → +64%</div><div class="kpi-sub">指名検索は31→24</div></div><div class="kpi-card"><div class="kpi-label">平均CTR</div><div class="kpi-value">1.4%</div><div class="kpi-change positive">10月 1.0% → +0.4pt</div><div class="kpi-sub">年収・ヨーロッパの記事が押し上げ</div></div><div class="kpi-card"><div class="kpi-label">平均掲載順位</div><div class="kpi-value">8.1</div><div class="kpi-change flat">10月 8.2 → 横ばい</div></div></div>
+<div class="chart-card"><h4>日別の表示回数（11/1〜11/30）</h4><div class="note">11/13ごろから1日2,000前後に上がった</div><svg viewBox="0 0 860 170" role="img" aria-label="表示回数の日別推移" style="width:100%;height:auto;display:block"><line x1="44" x2="860" y1="148.0" y2="148.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="152.0" text-anchor="end" font-size="10" fill="var(--text-light)">0</text><line x1="44" x2="860" y1="125.0" y2="125.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="129.0" text-anchor="end" font-size="10" fill="var(--text-light)">500</text><line x1="44" x2="860" y1="102.0" y2="102.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="106.0" text-anchor="end" font-size="10" fill="var(--text-light)">1,000</text><line x1="44" x2="860" y1="79.0" y2="79.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="83.0" text-anchor="end" font-size="10" fill="var(--text-light)">1,500</text><line x1="44" x2="860" y1="56.0" y2="56.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="60.0" text-anchor="end" font-size="10" fill="var(--text-light)">2,000</text><line x1="44" x2="860" y1="33.0" y2="33.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="37.0" text-anchor="end" font-size="10" fill="var(--text-light)">2,500</text><line x1="44" x2="860" y1="10.0" y2="10.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="14.0" text-anchor="end" font-size="10" fill="var(--text-light)">3,000</text><rect x="46.0" y="75.2" width="23.1" height="72.8" rx="2" fill="var(--accent)"><title>11/01：表示回数 1,582</title></rect><text x="57.6" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/01</text><rect x="73.1" y="89.5" width="23.1" height="58.5" rx="2" fill="var(--accent)"><title>11/02：表示回数 1,271</title></rect><rect x="100.3" y="74.1" width="23.1" height="73.9" rx="2" fill="var(--accent)"><title>11/03：表示回数 1,606</title></rect><rect x="127.4" y="78.7" width="23.1" height="69.3" rx="2" fill="var(--accent)"><title>11/04：表示回数 1,506</title></rect><rect x="154.5" y="85.5" width="23.1" height="62.5" rx="2" fill="var(--accent)"><title>11/05：表示回数 1,359</title></rect><rect x="181.7" y="96.7" width="23.1" height="51.3" rx="2" fill="var(--accent)"><title>11/06：表示回数 1,116</title></rect><rect x="208.8" y="89.0" width="23.1" height="59.0" rx="2" fill="var(--accent)"><title>11/07：表示回数 1,283</title></rect><rect x="235.9" y="83.3" width="23.1" height="64.7" rx="2" fill="var(--accent)"><title>11/08：表示回数 1,406</title></rect><text x="247.5" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/08</text><rect x="263.1" y="88.3" width="23.1" height="59.7" rx="2" fill="var(--accent)"><title>11/09：表示回数 1,297</title></rect><rect x="290.2" y="95.4" width="23.1" height="52.6" rx="2" fill="var(--accent)"><title>11/10：表示回数 1,144</title></rect><rect x="317.3" y="93.5" width="23.1" height="54.5" rx="2" fill="var(--accent)"><title>11/11：表示回数 1,184</title></rect><rect x="344.5" y="89.3" width="23.1" height="58.7" rx="2" fill="var(--accent)"><title>11/12：表示回数 1,276</title></rect><rect x="371.6" y="64.4" width="23.1" height="83.6" rx="2" fill="var(--accent)"><title>11/13：表示回数 1,818</title></rect><rect x="398.7" y="62.5" width="23.1" height="85.5" rx="2" fill="var(--accent)"><title>11/14：表示回数 1,858</title></rect><rect x="425.9" y="59.5" width="23.1" height="88.5" rx="2" fill="var(--accent)"><title>11/15：表示回数 1,923</title></rect><text x="437.4" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/15</text><rect x="453.0" y="49.7" width="23.1" height="98.3" rx="2" fill="var(--accent)"><title>11/16：表示回数 2,136</title></rect><rect x="480.1" y="47.7" width="23.1" height="100.3" rx="2" fill="var(--accent)"><title>11/17：表示回数 2,181</title></rect><rect x="507.3" y="50.2" width="23.1" height="97.8" rx="2" fill="var(--accent)"><title>11/18：表示回数 2,127</title></rect><rect x="534.4" y="50.6" width="23.1" height="97.4" rx="2" fill="var(--accent)"><title>11/19：表示回数 2,117</title></rect><rect x="561.5" y="71.7" width="23.1" height="76.3" rx="2" fill="var(--accent)"><title>11/20：表示回数 1,658</title></rect><rect x="588.7" y="68.1" width="23.1" height="79.9" rx="2" fill="var(--accent)"><title>11/21：表示回数 1,738</title></rect><rect x="615.8" y="63.7" width="23.1" height="84.3" rx="2" fill="var(--accent)"><title>11/22：表示回数 1,833</title></rect><text x="627.4" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/22</text><rect x="642.9" y="47.0" width="23.1" height="101.0" rx="2" fill="var(--accent)"><title>11/23：表示回数 2,196</title></rect><rect x="670.1" y="48.1" width="23.1" height="99.9" rx="2" fill="var(--accent)"><title>11/24：表示回数 2,172</title></rect><rect x="697.2" y="39.6" width="23.1" height="108.4" rx="2" fill="var(--accent)"><title>11/25：表示回数 2,356</title></rect><rect x="724.3" y="39.3" width="23.1" height="108.7" rx="2" fill="var(--accent)"><title>11/26：表示回数 2,364</title></rect><rect x="751.5" y="56.6" width="23.1" height="91.4" rx="2" fill="var(--accent)"><title>11/27：表示回数 1,987</title></rect><rect x="778.6" y="52.6" width="23.1" height="95.4" rx="2" fill="var(--accent)"><title>11/28：表示回数 2,074</title></rect><rect x="805.7" y="30.2" width="23.1" height="117.8" rx="2" fill="var(--accent)"><title>11/29：表示回数 2,561</title></rect><text x="817.3" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/29</text><rect x="832.9" y="39.2" width="23.1" height="108.8" rx="2" fill="var(--accent)"><title>11/30：表示回数 2,366</title></rect></svg></div>
+<div class="chart-card"><h4>日別のクリック数（11/1〜11/30）</h4><div class="note">前半は1日10〜20件台、11/15以降は25〜35件で推移</div><svg viewBox="0 0 860 170" role="img" aria-label="クリック数の日別推移" style="width:100%;height:auto;display:block"><line x1="44" x2="860" y1="148.0" y2="148.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="152.0" text-anchor="end" font-size="10" fill="var(--text-light)">0</text><line x1="44" x2="860" y1="113.5" y2="113.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="117.5" text-anchor="end" font-size="10" fill="var(--text-light)">10</text><line x1="44" x2="860" y1="79.0" y2="79.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="83.0" text-anchor="end" font-size="10" fill="var(--text-light)">20</text><line x1="44" x2="860" y1="44.5" y2="44.5" stroke="var(--border)" stroke-width="1"/><text x="38" y="48.5" text-anchor="end" font-size="10" fill="var(--text-light)">30</text><line x1="44" x2="860" y1="10.0" y2="10.0" stroke="var(--border)" stroke-width="1"/><text x="38" y="14.0" text-anchor="end" font-size="10" fill="var(--text-light)">40</text><rect x="46.0" y="20.3" width="23.1" height="127.7" rx="2" fill="var(--accent)"><title>11/01：クリック数 37</title></rect><text x="57.6" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/01</text><rect x="73.1" y="106.6" width="23.1" height="41.4" rx="2" fill="var(--accent)"><title>11/02：クリック数 12</title></rect><rect x="100.3" y="44.5" width="23.1" height="103.5" rx="2" fill="var(--accent)"><title>11/03：クリック数 30</title></rect><rect x="127.4" y="82.5" width="23.1" height="65.5" rx="2" fill="var(--accent)"><title>11/04：クリック数 19</title></rect><rect x="154.5" y="68.7" width="23.1" height="79.3" rx="2" fill="var(--accent)"><title>11/05：クリック数 23</title></rect><rect x="181.7" y="96.2" width="23.1" height="51.8" rx="2" fill="var(--accent)"><title>11/06：クリック数 15</title></rect><rect x="208.8" y="68.7" width="23.1" height="79.3" rx="2" fill="var(--accent)"><title>11/07：クリック数 23</title></rect><rect x="235.9" y="117.0" width="23.1" height="31.1" rx="2" fill="var(--accent)"><title>11/08：クリック数 9</title></rect><text x="247.5" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/08</text><rect x="263.1" y="92.8" width="23.1" height="55.2" rx="2" fill="var(--accent)"><title>11/09：クリック数 16</title></rect><rect x="290.2" y="123.8" width="23.1" height="24.1" rx="2" fill="var(--accent)"><title>11/10：クリック数 7</title></rect><rect x="317.3" y="48.0" width="23.1" height="100.0" rx="2" fill="var(--accent)"><title>11/11：クリック数 29</title></rect><rect x="344.5" y="89.3" width="23.1" height="58.6" rx="2" fill="var(--accent)"><title>11/12：クリック数 17</title></rect><rect x="371.6" y="103.2" width="23.1" height="44.9" rx="2" fill="var(--accent)"><title>11/13：クリック数 13</title></rect><rect x="398.7" y="82.5" width="23.1" height="65.5" rx="2" fill="var(--accent)"><title>11/14：クリック数 19</title></rect><rect x="425.9" y="30.7" width="23.1" height="117.3" rx="2" fill="var(--accent)"><title>11/15：クリック数 34</title></rect><text x="437.4" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/15</text><rect x="453.0" y="41.0" width="23.1" height="107.0" rx="2" fill="var(--accent)"><title>11/16：クリック数 31</title></rect><rect x="480.1" y="65.2" width="23.1" height="82.8" rx="2" fill="var(--accent)"><title>11/17：クリック数 24</title></rect><rect x="507.3" y="54.8" width="23.1" height="93.2" rx="2" fill="var(--accent)"><title>11/18：クリック数 27</title></rect><rect x="534.4" y="41.0" width="23.1" height="107.0" rx="2" fill="var(--accent)"><title>11/19：クリック数 31</title></rect><rect x="561.5" y="54.8" width="23.1" height="93.2" rx="2" fill="var(--accent)"><title>11/20：クリック数 27</title></rect><rect x="588.7" y="54.8" width="23.1" height="93.2" rx="2" fill="var(--accent)"><title>11/21：クリック数 27</title></rect><rect x="615.8" y="30.7" width="23.1" height="117.3" rx="2" fill="var(--accent)"><title>11/22：クリック数 34</title></rect><text x="627.4" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/22</text><rect x="642.9" y="41.0" width="23.1" height="107.0" rx="2" fill="var(--accent)"><title>11/23：クリック数 31</title></rect><rect x="670.1" y="65.2" width="23.1" height="82.8" rx="2" fill="var(--accent)"><title>11/24：クリック数 24</title></rect><rect x="697.2" y="44.5" width="23.1" height="103.5" rx="2" fill="var(--accent)"><title>11/25：クリック数 30</title></rect><rect x="724.3" y="23.8" width="23.1" height="124.2" rx="2" fill="var(--accent)"><title>11/26：クリック数 36</title></rect><rect x="751.5" y="51.4" width="23.1" height="96.6" rx="2" fill="var(--accent)"><title>11/27：クリック数 28</title></rect><rect x="778.6" y="58.3" width="23.1" height="89.7" rx="2" fill="var(--accent)"><title>11/28：クリック数 26</title></rect><rect x="805.7" y="48.0" width="23.1" height="100.0" rx="2" fill="var(--accent)"><title>11/29：クリック数 29</title></rect><text x="817.3" y="164" text-anchor="middle" font-size="10" fill="var(--text-light)">11/29</text><rect x="832.9" y="23.8" width="23.1" height="124.2" rx="2" fill="var(--accent)"><title>11/30：クリック数 36</title></rect></svg></div>
+</div>
+
+<div class="section"><div class="section-title">2. どのカテゴリが伸びているか</div>
+<p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;">11月のページ別データを、記事の内容でまとめ直した表です。表示の少ないページは一部除いています。</p>
+<div class="table-wrap"><table><thead><tr><th>カテゴリ</th><th class=num>11月クリック</th><th class=num>11月表示</th><th>読み取り</th></tr></thead><tbody><tr><td>ランキング比較</td><td class=num><strong>470</strong></td><td class=num><strong>42,658</strong></td><td>クリックの63%。治安111・平均年収89・ヨーロッパ移住しやすい国79・ヨーロッパ住みやすい国62</td></tr><tr><td>お金・手続き</td><td class=num>60</td><td class=num>3,530</td><td>健康保険31・移住費用18。税金がない国は641表示で0クリック</td></tr><tr><td>国別ガイド</td><td class=num>48</td><td class=num>3,814</td><td>スイス・スウェーデンが各12。スウェーデンは表示28→320</td></tr><tr><td>体験談</td><td class=num>37</td><td class=num>836</td><td>CTRが高い（アメリカE2 9.7%、バルセロナ7.4%、不登校からの教育移住5.7%）</td></tr><tr><td>年代・仕事</td><td class=num>36</td><td class=num>1,416</td><td>40代12・失敗する人10。老後の移住は311表示で1クリック</td></tr><tr><td>ビザ・永住権</td><td class=num>22</td><td class=num>1,109</td><td>ロングステイ一覧12。豪・加・NZの永住権は12〜13位で表示が少ない</td></tr><tr><td>教育移住</td><td class=num>4</td><td class=num>360</td><td>インター校の費用21.7位、子どもの学校31.3位で、1ページ目に届いていない</td></tr></tbody></table></div>
+<h3 class="sub">記事別 TOP12（クリック順）</h3>
+<div class="table-wrap"><table><thead><tr><th>記事</th><th class=num>11月クリック</th><th class=num>10月クリック</th><th class=num>11月表示</th><th class=num>10月表示</th><th class=num>CTR</th><th class=num>順位</th></tr></thead><tbody><tr><td>治安がいい国ランキング</td><td class=num>111</td><td class=num>83</td><td class=num>24,551</td><td class=num>23,680</td><td class=num>0.5%</td><td class=num>7.8</td></tr><tr><td>世界の平均年収ランキング <span class="tag tag-c">11/11公開</span></td><td class=num>89</td><td class=num>–</td><td class=num>4,237</td><td class=num>–</td><td class=num>2.1%</td><td class=num>8.2</td></tr><tr><td>移住しやすい国ランキング（ヨーロッパ）</td><td class=num>79</td><td class=num>60</td><td class=num>1,893</td><td class=num>1,761</td><td class=num>4.2%</td><td class=num>5.5</td></tr><tr><td>ヨーロッパで住みやすい国ランキング</td><td class=num>62</td><td class=num>50</td><td class=num>2,068</td><td class=num>1,626</td><td class=num>3.0%</td><td class=num>5.6</td></tr><tr><td>物価が安い国ランキング</td><td class=num>36</td><td class=num>38</td><td class=num>2,746</td><td class=num>5,419</td><td class=num>1.3%</td><td class=num>8.3</td></tr><tr><td>海外移住すると健康保険はどうなる？</td><td class=num>31</td><td class=num>22</td><td class=num>1,182</td><td class=num>904</td><td class=num>2.6%</td><td class=num>6.1</td></tr><tr><td>永住権が取りやすい国ランキング</td><td class=num>29</td><td class=num>26</td><td class=num>1,422</td><td class=num>1,031</td><td class=num>2.0%</td><td class=num>9.0</td></tr><tr><td>アジアで住みやすい国ランキング</td><td class=num>22</td><td class=num>6</td><td class=num>1,404</td><td class=num>415</td><td class=num>1.6%</td><td class=num>8.2</td></tr><tr><td>海外移住の費用</td><td class=num>18</td><td class=num>4</td><td class=num>424</td><td class=num>164</td><td class=num>4.2%</td><td class=num>8.9</td></tr><tr><td>ヨーロッパで物価が安い国ランキング <span class="tag tag-c">11/23公開</span></td><td class=num>15</td><td class=num>–</td><td class=num>332</td><td class=num>–</td><td class=num>4.5%</td><td class=num>6.1</td></tr><tr><td>スイス移住の完全ガイド</td><td class=num>12</td><td class=num>7</td><td class=num>2,117</td><td class=num>1,953</td><td class=num>0.6%</td><td class=num>8.1</td></tr><tr><td>スウェーデン移住の完全ガイド</td><td class=num>12</td><td class=num>1</td><td class=num>320</td><td class=num>28</td><td class=num>3.8%</td><td class=num>6.7</td></tr></tbody></table></div>
+<p style="font-size:12px;color:var(--text-muted);margin-top:8px;">このほか、申し込みページ（/lp/）が61クリック（CTR18%）。</p>
+<div class="insight-grid" style="margin-top:20px">
+<div class="insight-card"><h4>永住権が取りやすい国ランキングの順位が下がった</h4><p>平均順位が5.6→9.0位。表示は1,031→1,422に増えましたが、クリックは26→29にとどまりました。1ページ目の下端に近づいているので、来年版への更新の候補です。</p></div>
+<div class="insight-card"><h4>物価が安い国ランキングは表示が半分に</h4><p>表示5,419→2,746。11/23公開の「ヨーロッパで物価が安い国」は6.1位・CTR4.5%で、公開1週間で15クリックでした。世界版よりヨーロッパ版のほうがクリックされる形は、10月と同じです。</p></div>
+</div>
+<h3 class="sub">11月に公開した記事（10/31公開分を含む）</h3>
+<div class="table-wrap"><table><thead><tr><th>公開日</th><th>記事</th><th class=num>クリック</th><th class=num>表示</th><th class=num>順位</th></tr></thead><tbody><tr><td>11/11</td><td>世界の平均年収ランキング</td><td class=num>89</td><td class=num>4,237</td><td class=num>8.2</td></tr><tr><td>11/23</td><td>ヨーロッパで物価が安い国ランキング</td><td class=num>15</td><td class=num>332</td><td class=num>6.1</td></tr><tr><td>11/15</td><td>一人当たりGDPランキング</td><td class=num>7</td><td class=num>533</td><td class=num>7.0</td></tr><tr><td>11/05</td><td>海外移住で証券口座はどうなる？</td><td class=num>7</td><td class=num>530</td><td class=num>7.8</td></tr><tr><td>11/03</td><td>海外の永住権は複数持てる？</td><td class=num>4</td><td class=num>82</td><td class=num>4.7</td></tr><tr><td>11/17</td><td>富裕層が移住する国ランキング</td><td class=num>3</td><td class=num>375</td><td class=num>7.6</td></tr><tr><td>11/24</td><td>イギリス永住権の取り方</td><td class=num>2</td><td class=num>116</td><td class=num>7.6</td></tr><tr><td>11/22</td><td>相続税がない国</td><td class=num>1</td><td class=num>32</td><td class=num>12.1</td></tr><tr><td>10/31</td><td>カナダ永住権の条件</td><td class=num>1</td><td class=num>90</td><td class=num>13.3</td></tr><tr><td>11/09</td><td>税金がない国はどこ？</td><td class=num>0</td><td class=num>641</td><td class=num>7.6</td></tr><tr><td>11/20</td><td>世界幸福度ランキング</td><td class=num>0</td><td class=num>124</td><td class=num>11.3</td></tr><tr><td>11/07</td><td>Wiseの使い方と手数料</td><td class=num>0</td><td class=num>17</td><td class=num>11.4</td></tr><tr><td>11/13</td><td>ニュージーランド永住権の条件</td><td class=num>0</td><td class=num>12</td><td class=num>8.4</td></tr><tr><td>11/19</td><td>海外移住とクレジットカード</td><td class=num>0</td><td class=num>0</td><td class=num>–</td></tr></tbody></table></div>
+<p style="font-size:12px;color:var(--text-muted);margin-top:8px;">14本で129クリック。下旬公開の記事は、まだ順位が固まっていない時期です。</p>
+</div>
+
+<div class="section"><div class="section-title">3. 流入キーワード</div>
+<div class="table-wrap"><table><thead><tr><th>クエリ群</th><th class=num>11月表示</th><th class=num>10月表示</th><th class=num>11月クリック</th><th class=num>10月クリック</th></tr></thead><tbody><tr><td>治安（治安がいい国・安全な国など）</td><td class=num>18,323</td><td class=num>18,607</td><td class=num>82</td><td class=num>65</td></tr><tr><td>住みやすい国・住みたい国系</td><td class=num>1,930</td><td class=num>2,108</td><td class=num>24</td><td class=num>26</td></tr><tr><td>年収・給料</td><td class=num>1,568</td><td class=num>16</td><td class=num>38</td><td class=num>0</td></tr><tr><td>スイス</td><td class=num>1,069</td><td class=num>935</td><td class=num>5</td><td class=num>3</td></tr><tr><td>物価</td><td class=num>918</td><td class=num>3,148</td><td class=num>10</td><td class=num>15</td></tr><tr><td>「海外移住」一般</td><td class=num>835</td><td class=num>456</td><td class=num>12</td><td class=num>9</td></tr><tr><td>永住権</td><td class=num>781</td><td class=num>637</td><td class=num>10</td><td class=num>5</td></tr><tr><td>税金</td><td class=num>537</td><td class=num>2</td><td class=num>0</td><td class=num>0</td></tr><tr><td>移住しやすい国</td><td class=num>257</td><td class=num>361</td><td class=num>13</td><td class=num>11</td></tr><tr><td>GDP・豊かな国</td><td class=num>205</td><td class=num>1</td><td class=num>3</td><td class=num>0</td></tr><tr><td>指名検索（土居正英・土井正英）</td><td class=num>139</td><td class=num>109</td><td class=num>24</td><td class=num>31</td></tr></tbody></table></div>
+<p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Search Consoleで表示されるクエリのみの集計のため、合計はサイト全体と一致しません。</p>
+<h3 class="sub">切り口のヒントになったクエリ</h3>
+<ul class="plain">
+<li><strong>「ヨーロッパ」の語がつくと上位</strong>：ヨーロッパ 住みやすい国ランキング 1.5位、日本人が住みやすい国 ヨーロッパ 1.9位、ヨーロッパ 移住しやすい国 2.6位（CTR13.3%）、ヨーロッパ 永住権 取りやすい国 3.3位、ヨーロッパ 物価 ランキング 5.1位。ヨーロッパ 治安ランキングだけは11.3位です。</li>
+<li><strong>年収は「2026」がつくと2.8位</strong>：世界 平均年収ランキング 2026はCTR18.3%。年のつかない「世界 年収ランキング」「年収ランキング 世界」は9〜11位で、ほぼクリックされていません。イギリス 平均年収（31表示）、オランダ 平均年収（27表示）のように国名で調べる人もいます。</li>
+<li><strong>「◯◯に住むには」は今月も0クリック</strong>：スイスに住むには151表示（7.6位）、スイス 住むには31、フランスに住むには41。</li>
+<li><strong>日本との比較</strong>：日本より治安がいい国189表示（8.2位）、日本より安全な国37表示。</li>
+<li><strong>「海外移住」の1語</strong>：292表示（平均5.5位）、クリックは0。海外移住 おすすめは138表示・5.1位。</li>
+</ul>
+</div>
+
+<div class="section"><div class="section-title">4. サイト内の行動（Google アナリティクス4）</div>
+<div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">セッション</div><div class="kpi-value accent">1,446</div><div class="kpi-change positive">10月 969 → +49%</div></div><div class="kpi-card"><div class="kpi-label">自然検索セッション</div><div class="kpi-value">1,162</div><div class="kpi-change positive">10月 856 → +36%</div><div class="kpi-sub">全体の80%</div></div><div class="kpi-card"><div class="kpi-label">ページビュー</div><div class="kpi-value">1,621</div><div class="kpi-change positive">10月 1,145 → +42%</div><div class="kpi-sub">1人あたり 1.44→1.30</div></div><div class="kpi-card"><div class="kpi-label">キーイベント</div><div class="kpi-value">0</div><div class="kpi-change flat">10月 0 → 未設定</div></div></div>
+<div class="table-wrap"><table><thead><tr><th>イベント</th><th class=num>11月</th><th class=num>10月</th></tr></thead><tbody><tr><td>scroll（90%到達）</td><td class=num>191</td><td class=num>171</td></tr><tr><td>click（外部リンク）</td><td class=num>8</td><td class=num>11</td></tr><tr><td>form_start（フォーム開始）</td><td class=num>1</td><td class=num>1</td></tr><tr><td>特典バナー</td><td class=num>1</td><td class=num>1</td></tr></tbody></table></div>
+<div class="insight-grid" style="margin-top:20px">
+<div class="insight-card"><h4>人は増えたが、1人あたりのページ数は減った</h4><p>1人あたり1.44→1.30ページ。11月に多く読まれた年収ランキング（1.11ページ）と治安ランキング（1.10ページ）は、1記事を読んで離れています。年収ランキングは平均1分30秒読まれているので、読まれてはいます。</p></div>
+<div class="insight-card"><h4>旧トップページは10秒で離れている</h4><p>トップページ（/）は91ビュー、平均10秒でした。11月時点のトップは新着記事の一覧です。新しいトップに切り替えた後と比べる基準になります。</p></div>
+</div>
+</div>
+
+<div class="section"><div class="section-title">5. 12月のサイト改修で変わったこと</div>
+<div class="site-box"><h3>11月の数字は、改修の前のサイトのものです</h3>
+<p>改修は12月に入ってからの作業なので、このレポートの数字には影響していません。数字に出始めるのは12月分（1/15提出）、はっきり見えるのは1月分（2/15提出）からの見込みです。</p>
+<ul>
+<li><strong>トップページ</strong>：新着記事の一覧から、「地図から探す → ランキング → 移住体験談 → 移住の準備を、順番に → 新着記事」の入口に変えました。</li>
+<li><strong>地図から探す</strong>：地域（ヨーロッパ・アジアなど）を選ぶと、その地域の国が出ます。国別ガイドの記事に「国別ガイド」と国名のタグを付けて公開すると、地図に自動で追加されます。</li>
+<li><strong>上のメニュー</strong>：次の8つに並べ直しました。</li>
+</ul>
+<div class="menu-row"><span>国から探す</span><span>ランキング</span><span>移住体験談</span><span>ビザ・永住権</span><span>お金・税金</span><span>仕事・起業</span><span>教育移住</span><span>準備・手続き</span></div>
+<p>記事のURLとカテゴリは変えていません。URLにカテゴリ名が入っているため、変えると順位が動くおそれがあるからです。国の振り分けはタグで行っています。</p>
+<p>12月はこの入口に合わせて、ドイツ（移住ガイド・物価・永住権）、スイスとイギリスの物価、オーストリア・台湾・韓国・アイルランドの移住ガイドを公開済みです。</p>
+</div>
+</div>
+
+<div class="section"><div class="section-title">6. 次のアクション（新しいサイトの入口ごと）</div>
+<p style="font-size:13px;color:var(--text-muted);margin:0 0 16px;">11月の数字を、12月に作った入口（地図・ランキング・体験談・メニュー）に当てはめて、次の企画の方向を整理しました。</p>
+<ol class="action-list">
+<li><strong>国から探す：地図に載る国ごとに「移住ガイド・物価・永住権」をそろえる</strong>
+<span class="why">地図で国を選んだ人が、その国の記事を続けて読める状態にするためです。11月はスウェーデンのガイドが表示28→320・12クリック、スイスのガイドが12クリックと、国別の記事も伸び始めています。</span>
+<span class="ex">例：12月中にフランス・スペイン・ポルトガルの物価、オランダ・スイスの永住権。1月はイタリア・オランダの物価、ポルトガル・スペインの永住権など、ヨーロッパの国から埋めます。</span>
+<span class="ex">あわせて、スイス移住のガイドを「スイスに住むには」の言い方でも見つかるよう見出しを直します（11月は151表示で0クリック）。</span></li>
+<li><strong>ランキング：世界の話題は「ヨーロッパ版」と「年つき」で出す</strong>
+<span class="why">世界全体のランキングはCTR0.5〜1.3%、ヨーロッパに絞ったランキングは3.0〜4.5%でした。年収も「2026」がつく検索は2.8位・CTR18.3%でした。</span>
+<span class="ex">例：ヨーロッパの平均年収ランキング（「イギリス 平均年収」「オランダ 平均年収」で調べる人がいます）。ヨーロッパの治安ランキングは12月に公開予定です。</span>
+<span class="ex">1月には、治安・ヨーロッパで住みやすい国・永住権が取りやすい国の3本を「2027年版」に更新します。永住権のランキングは平均順位が5.6→9.0位に下がっています。</span></li>
+<li><strong>ランキングから国の記事へつなぐ</strong>
+<span class="why">1人あたりのページ数は1.44→1.30に下がりました。年収ランキングと治安ランキングは、1記事を読んで離れる人がほとんどです。</span>
+<span class="ex">例：ランキングに出てくる国名から、その国の移住ガイドへリンクを張ります。ガイドがない国は、地図に載せる候補として企画に回します。</span></li>
+<li><strong>移住体験談：国の記事から体験談へ案内する</strong>
+<span class="why">体験談はCTRが高く（アメリカE2 9.7%、バルセロナ7.4%）、表示は月836と小さい状態です。新しいトップでは2番目の入口に置いています。</span>
+<span class="ex">例：オーストリアの移住ガイド（12/10公開）から泊さんの体験談へ、スペインの物価・ビザの記事から椎原さんの体験談へ。新しい体験談を企画するときは、誰の話を使うかを先に確認します。</span></li>
+<li><strong>教育移住：メニューにあるが、記事が足りない</strong>
+<span class="why">メニューの「教育移住」は今はサイト内検索の結果に飛んでいます。教育の記事は5本で、インター校の費用21.7位、子どもの学校31.3位と1ページ目に届いていません。</span>
+<span class="ex">例：イギリス・オランダの教育移住（学校の種類と費用）を国の記事として作り、教育の記事をまとめて見られる一覧ページを用意します。既存記事はURLを変えないよう、タグで集めます。</span></li>
+<li><strong>お金・税金：世界の比較より、移住の手続きと国ごとの費用に寄せる</strong>
+<span class="why">税金がない国（641表示・0クリック）、GDP（533表示・7クリック）、富裕層（375表示・3クリック）は、表示に対してクリックが少ない結果でした。健康保険（CTR2.6%）と移住費用（4.2%）は安定しています。</span>
+<span class="ex">例：国ごとの物価記事のシリーズを続け、手続き（保険・年金・住民票）の記事は国の記事から案内します。税金がない国はタイトルの見直し候補です。</span></li>
+<li><strong>新しいトップの効果を測れるようにする</strong>
+<span class="why">キーイベントは0のままです。新しいトップに切り替えた効果を、12月分と1月分のレポートで見られるようにします。</span>
+<span class="ex">例：地図の地域・国のクリック、LINE・申し込みページへの移動をGA4で記録します。比べる基準は、11月のトップ（平均10秒）と1人あたり1.30ページです。</span></li>
+</ol>
+</div>
+
+<footer>strategy-career.com SEO Monthly Report — Generated 2026/12/15｜Honoka Creative Studio<br>Data source: Google Search Console（2026/11/01 – 11/30、比較 10/01 – 10/31）／Google アナリティクス4（同期間）。カテゴリ別の集計は主なページを手元で分類した値で、合計はサイト全体と一致しません。</footer>
+</div></body></html>
